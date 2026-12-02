@@ -212,8 +212,8 @@ main { flex: 1; padding-top: 72px; padding-bottom: 120px; }
 .project:first-child { border-top: 0; }
 .project .entry-title { margin-bottom: 8px; }
 .label { font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 32px 0 12px; }
-.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-.result { background: var(--bg); padding: 20px 22px; }
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.result { padding: 20px 22px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .result-value { font-family: var(--serif); font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
 .result-label { font-size: 13px; color: var(--muted); margin-top: 10px; }
 .project figure { margin: 24px 0 0; }
@@ -247,6 +247,7 @@ main { flex: 1; padding-top: 72px; padding-bottom: 120px; }
 a.contact-row:hover { padding-left: 14px; }
 a.contact-row:hover .go { color: var(--text); }
 a.contact-row:hover .go svg { transform: translate(4px, -4px); }
+.contact-row .v.sans { font-family: var(--sans); font-weight: 300; letter-spacing: -0.02em; font-size: clamp(22px, 2.9vw, 34px); }
 .contact-row.off .v { color: var(--muted); font-style: italic; }
 
 /* ── Maths ─────────────────────────────────────────────── */
@@ -291,7 +292,8 @@ a.contact-row:hover .go svg { transform: translate(4px, -4px); }
   .item-title { font-size: 25px; }
   .kv { grid-template-columns: 1fr; gap: 2px; }
   .kv dd { margin-bottom: 12px; }
-  .facts li { border-right: 0; margin-right: 0; padding-right: 22px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+  .facts li { border-right: 0; margin: 0; padding: 0; }
   .empty { padding: 52px 24px; }
   .contact-row { padding: 24px 0; }
 }

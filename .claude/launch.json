@@ -3,8 +3,7 @@
   "configurations": [
     {
       "name": "site",
-      "runtimeExecutable": "/bin/bash",
-      "runtimeArgs": ["-c", "export PATH=/opt/homebrew/opt/ruby/bin:/opt/homebrew/lib/ruby/gems/4.0.0/bin:$PATH && jekyll serve --port 4000"],
+      "url": "http://localhost:4000",
       "port": 4000
     }
   ]
