@@ -17,7 +17,10 @@ Personal portfolio for Pol Brun Martí, CFA (MSc Finance, Bayes Business School,
 ## Design preferences (decided Dec 2026)
 - **Dark, elegant, minimal, monochrome**: black, white and greys only. No accent colour.
 - He rejected mint green ("tacky") and the "code/terminal" look (monospace labels, `~/paths`, `$ commands`). Don't reintroduce them.
-- Chosen direction: **"Editorial"**, like a magazine profile. Big Instrument Serif headlines (italic grey for the second line), Inter for reading, photo beside the name, thin divider lines, lots of space.
+- Layout: **"Editorial"**, like a magazine profile: big serif headlines, photo beside the name, thin divider lines, lots of space.
+- Fonts (Dec 2026, "J.P. Morgan style"): **Source Serif 4** (light) for headlines + **Roboto** for everything else. He disliked Instrument Serif. J.P. Morgan's real brand fonts (Celeste, Amplitude) are paid/licensed, so don't use them.
+- **All text is white**, never grey. Only the thin divider lines are grey; hierarchy comes from size and weight.
+- His name always reads on one line as **"Pol Brun Martí, CFA"**, never with CFA on a separate line.
 - Animations matter a lot to him. Keep them smooth and quiet: headline lines rise into place, the photo unveils, content fades up on scroll, lines draw across, underlines slide in on hover, soft fades between pages. Always respect `prefers-reduced-motion`.
 - Must look good on phones (no sideways scrolling; checked at 375px wide).
 - Tone of written copy: humble and accurate.

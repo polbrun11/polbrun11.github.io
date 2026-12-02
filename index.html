@@ -7,9 +7,9 @@ description: "Pol Brun Martí, CFA — MSc Finance at Bayes Business School, Lon
 <section class="hero">
   <div>
     <p class="eyebrow" data-reveal>{{ site.tagline }}</p>
-    <h1 class="display">
-      <span class="rise"><span style="--d:0">{{ site.name }}</span></span>
-      <span class="rise"><span style="--d:1"><em>{{ site.credential }}</em></span></span>
+    {% assign name_words = site.name | split: " " %}{% assign last = name_words | last %}
+    <h1 class="display hero-name">
+      <span class="rise"><span style="--d:0">{{ site.name | remove_first: last | strip }} <span class="nw">{{ last }}{% if site.credential != "" %}, {{ site.credential }}{% endif %}</span></span></span>
     </h1>
     <p class="lede" data-reveal style="--d:4">{{ a.intro }}</p>
     <ul class="facts" data-reveal style="--d:6">
