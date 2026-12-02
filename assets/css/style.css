@@ -5,8 +5,8 @@
    ───────────────────────────────────────────────────────────── */
 
 :root {
-  --bg: #f3a35c;          /* orange page */
-  --surface: #ea9850;
+  --bg: #ff8a1f;          /* orange page */
+  --surface: #f57f12;
   --text: #0b0a08;        /* near-black text */
   --text-2: #0b0a08;
   --muted: #0b0a08;
@@ -42,10 +42,10 @@ body {
 /* faint light from the top of the page, for depth */
 body::before {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
-  background: radial-gradient(ellipse 80% 50% at 70% -10%, rgba(255,226,190,.40), transparent 70%);
+  background: radial-gradient(ellipse 80% 50% at 70% -10%, rgba(255,214,150,.45), transparent 70%);
 }
 
-::selection { background: #0b0a08; color: #f3a35c; }
+::selection { background: #0b0a08; color: #ff8a1f; }
 
 a { color: var(--text); text-decoration: none; }
 a:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
@@ -67,7 +67,7 @@ a:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-
 /* ── Header ─────────────────────────────────────────────── */
 .site-header {
   position: sticky; top: 0; z-index: 20;
-  background: rgba(243,163,92,.85);
+  background: rgba(255,138,31,.82);
   -webkit-backdrop-filter: saturate(140%) blur(14px);
   backdrop-filter: saturate(140%) blur(14px);
   border-bottom: 1px solid transparent;
