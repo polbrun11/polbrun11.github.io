@@ -77,6 +77,9 @@ a:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-
   gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px;
 }
 .brand { font-size: 14px; font-weight: 500; letter-spacing: .01em; }
+.brand .brk { font-weight: 400; }
+.brand .brk:first-child { margin-right: .1em; }
+.brand .brk:last-child { margin-left: .1em; }
 
 .nav { display: flex; gap: 34px; font-size: 13.5px; }
 .nav a { color: var(--muted); position: relative; padding: 4px 0; transition: color .4s ease; }

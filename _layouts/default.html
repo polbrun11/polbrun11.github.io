@@ -28,7 +28,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{{ '/' | relative_url }}">{{ site.name }}</a>
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="brk">[</span>{{ site.name }}<span class="brk">]</span></a>
       <nav class="nav" aria-label="Main">
         {% assign nav = "About:/,Research:/research/,Projects:/projects/,Contact:/contact/" | split: "," %}
         {% for item in nav %}{% assign parts = item | split: ":" %}
