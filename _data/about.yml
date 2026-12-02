@@ -96,8 +96,6 @@ languages:
     level: "Native"
   - name: "English"
     level: "Fluent (TOEFL iBT 103)"
-  - name: "Japanese"
-    level: "Beginner"
 
 beyond:
   - "Volunteer at Adsis Foundation (2019–2020): helped children of migrant families in Barcelona with homework after school, 4 hours a week"
