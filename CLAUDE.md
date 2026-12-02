@@ -15,7 +15,7 @@ Personal portfolio for Pol Brun Martí, CFA (MSc Finance, Bayes Business School,
 - Make a git commit (checkpoint) each time something works.
 
 ## Design preferences (decided Dec 2026)
-- Colour scheme (Dec 2026): **bold orange page `#ff8a1f` with near-black text `#0b0a08`**. Everything (headlines, body, labels, arrows) is black; divider lines are see-through black. He tried a softer apricot (`#f3a35c`) and preferred the bold orange. Paragraphs use weight 400 (not 300) so they read well on orange. Earlier tried: pure black/white monochrome, then black with amber accent.
+- Colour scheme (Dec 2026): **bold orange `#ff8a1f` only for the sticky menu bar and the first view** (About hero; the title block on other pages), as a full-width band. **Everything below is warm off-white `#f5f2ec`.** All text is near-black `#0b0a08`; divider lines are see-through black. The orange must be one even shade (no glows or tints). He rejected a softer apricot. Paragraphs use weight 400. Earlier tried: black/white monochrome, black with amber, full-page orange.
 - He rejected mint green ("tacky") and the "code/terminal" look (monospace labels, `~/paths`, `$ commands`). Don't reintroduce them.
 - Layout: **"Editorial"**, like a magazine profile: big serif headlines, photo beside the name, thin divider lines, lots of space.
 - Font: he wants **Neue Haas Grotesk** everywhere (no serif). It is a paid font, so the stack is "Neue Haas Grotesk Display/Text Pro" (only shows if licensed, e.g. via Adobe Fonts) → "Helvetica Neue" (built into Apple devices, its direct descendant) → "Inter Tight" (free Google font for Windows/Android). Headlines weight 500, tight letter-spacing. Earlier rejected: Instrument Serif, then Source Serif + Roboto.
