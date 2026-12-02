@@ -1,6 +1,6 @@
 # Pol Brun Martí — portfolio website
 
-Personal portfolio for Pol Brun Martí, CFA (MSc Finance, Bayes Business School, London). Built with Jekyll; intended to be hosted free on GitHub Pages.
+Personal portfolio for Pol Brun Martí, CFA (MSc Finance, Bayes Business School, London). Built with Jekyll; hosted free on GitHub Pages (repo polbrun11/polbrun11.github.io) at the custom domain https://polbrun.com (bought at Porkbun; DNS: 4 A records to 185.199.108-111.153 + www CNAME to polbrun11.github.io).
 
 ## About the owner
 - Not technical with websites. Explain everything in plain English, step by step, no jargon.
