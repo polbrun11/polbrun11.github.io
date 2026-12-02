@@ -7,7 +7,7 @@
 # ─────────────────────────────────────────────────────────────
 title: "Title of the paper or article"
 date: 2027-03-15                 # year-month-day
-published_in: "Meridian Research"  # where it appeared (or "" for none)
+published_in: ""                 # where it appeared (or "" for none)
 tags: ["Topic one", "Topic two"]   # short topic labels
 link: ""                         # web link, e.g. the Substack post
 link_label: "Read on Substack"   # the words shown for that link

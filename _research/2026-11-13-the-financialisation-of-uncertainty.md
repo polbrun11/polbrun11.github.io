@@ -1,7 +1,7 @@
 ---
 title: "The Financialisation of Uncertainty"
 date: 2026-11-13
-published_in: "Meridian Research"
+published_in: ""
 tags: ["Prediction markets", "Market structure"]
 link: "https://meridianresearchinsights.substack.com/p/the-financialisation-of-uncertainty"
 link_label: "Read on Substack"
