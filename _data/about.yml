@@ -1,0 +1,105 @@
+# ─────────────────────────────────────────────────────────────
+#  ABOUT PAGE — everything shown on the About page lives here.
+#  Edit the text between the quotes. Keep the dashes (-) and
+#  the indentation (spaces at the start of lines) as they are.
+# ─────────────────────────────────────────────────────────────
+
+photo: "/assets/img/headshot.jpg"
+location: "London, UK"
+
+intro: >-
+  I'm Pol Brun Martí, a CFA charterholder currently studying for an MSc in
+  Finance at Bayes Business School in London. Before that, I spent a year as a
+  private equity analyst at GVC Gaesco in Barcelona, building valuation models
+  and supporting deal execution, after completing a BSc in Economics at Pompeu
+  Fabra University. I write about markets and macro, and I'm building a set of
+  quantitative projects in Python.
+
+education:
+  - school: "Bayes Business School"
+    degree: "MSc in Finance"
+    place: "London, UK"
+    dates: "Sep 2026 – Jul 2027"
+    points:
+      - "Predicted grade: Distinction"
+      - "Member of the Bayes Trading Club and the Banking and Finance Club"
+
+  - school: "CFA Institute"
+    degree: "CFA Charter"
+    place: "Barcelona, Spain"
+    dates: "Apr 2026"
+    points:
+      - "Passed all three levels on first attempts (above 90th percentile) and obtained the CFA charter"
+
+  - school: "Pompeu Fabra University"
+    degree: "BSc in Economics"
+    place: "Barcelona, Spain"
+    dates: "Sep 2021 – Jul 2025"
+    points:
+      - "Distinction on undergraduate dissertation (9.2/10) on the diversification impact of hedge fund investments in a 60/40 portfolio, analysing risk-adjusted returns and correlation structures"
+      - "GPA: 6.82/10 (2:1)"
+      - "High grades in Data Analysis, International Economics, Game Theory and Information Economics"
+
+  - school: "Jesuïtes Sarrià – Sant Ignasi"
+    degree: "High School"
+    place: "Barcelona, Spain"
+    dates: "Sep 2019 – Jun 2021"
+    points:
+      - "Graduated with Honours — GPA 9.27/10 (2nd of my class)"
+
+experience:
+  - company: "GVC Gaesco"
+    role: "Private Equity Off-cycle Analyst"
+    place: "Barcelona, Spain"
+    dates: "Aug 2025 – Jul 2026"
+    points:
+      - "Contributed to managing ~€500m in assets across 15 private equity vehicles"
+      - "Screened 500+ companies across multiple sectors, identifying targets that fit the fund's mandate and risk–return profile"
+      - "Supported the execution of 7 transactions with total commitments of ~€12.5m through financial modelling, market and competitor analysis, and Investment Committee materials"
+      - "Built and maintained valuation models to assess returns under different capital structures and exit scenarios"
+
+  - company: "CaixaBank"
+    role: "Private Banking Intern"
+    place: "Barcelona, Spain"
+    dates: "Jul 2024 – Sep 2024"
+    points:
+      - "Supported daily banking operations, including account management, transaction processing and compliance checks for 40+ private banking clients"
+      - "Coordinated documentation and internal approvals for account openings, KYC updates and investment orders for high-net-worth clients"
+
+  - company: "Brun i Guiu Advocats"
+    role: "Accounting Assistant"
+    place: "Barcelona, Spain"
+    dates: "Jan 2022 – Jun 2024"
+    points:
+      - "Used SAGE accounting software to conduct financial analysis, compile financial statements and support clients' bookkeeping and financial reporting"
+      - "Developed and maintained detailed databases for over 20 accounts"
+
+achievements:
+  - title: "Co-founder and Coordinator, University CFA Study Group"
+    dates: "Jan 2024"
+    text: "Led weekly collaborative sessions over nine months; 8 of 9 participants passed vs. a 43% global average"
+  - title: "Distinction on University Entrance Exams"
+    dates: "Jun 2021"
+    text: "Scored 13.22/14 (~98th percentile) in Spain's university entrance exams; recognised with a government certificate"
+
+skills:
+  - group: "Programming & data"
+    items: ["Python", "R", "Stata"]
+  - group: "Markets & tools"
+    items: ["Bloomberg", "Excel", "PowerPoint", "Word"]
+  - group: "Courses"
+    items: ["Python and Statistics for Financial Analysis — HKUST"]
+
+languages:
+  - name: "Spanish"
+    level: "Native"
+  - name: "Catalan"
+    level: "Native"
+  - name: "English"
+    level: "Fluent (TOEFL iBT 103)"
+  - name: "Japanese"
+    level: "Beginner"
+
+beyond:
+  - "Volunteer at Adsis Foundation (2019–2020): helped children of migrant families in Barcelona with homework after school, 4 hours a week"
+  - "Interests: cinema, literature, photography, swimming and motorcycle riding"

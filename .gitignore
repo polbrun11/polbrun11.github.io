@@ -1,0 +1,12 @@
+# Private originals — never upload these (the CV contains a phone number)
+CV.pdf
+Headshot.PNG
+*_Substack.html
+
+# Build output
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+.DS_Store

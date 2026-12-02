@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────────────────────
+#  SITE SETTINGS — edit the text after each colon.
+#  Leave a value empty ("") to hide it from the site.
+# ─────────────────────────────────────────────────────────────
+
+name: "Pol Brun Martí"
+credential: "CFA"
+tagline: "Finance · Markets · Quantitative research"
+description: "Pol Brun Martí, CFA — research and quantitative projects in finance."
+
+# Contact links (shown on the Contact page and in the footer)
+email: "polbrun11@gmail.com"
+linkedin: "https://www.linkedin.com/in/polbrun/"
+substack: "https://meridianresearchinsights.substack.com"
+substack_label: "Meridian Research"
+github: ""          # add your GitHub link here when you have one
+location: "London, UK"
+
+# ─────────────────────────────────────────────────────────────
+#  Technical settings — no need to change anything below.
+# ─────────────────────────────────────────────────────────────
+url: ""
+baseurl: ""
+markdown: kramdown
+kramdown:
+  math_engine: mathjax   # outputs \( \) / \[ \] — rendered in the browser by KaTeX
+  input: GFM
+permalink: pretty
+timezone: Europe/London
+
+collections:
+  research:
+    output: false
+  projects:
+    output: false
+
+exclude:
+  - CV.pdf
+  - Headshot.PNG
+  - "*_Substack.html"
+  - CLAUDE.md
+  - HOW-TO-UPDATE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - _templates
