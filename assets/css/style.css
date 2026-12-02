@@ -186,6 +186,25 @@ main { flex: 1; padding-top: 72px; padding-bottom: 120px; }
 .prose { color: var(--text-2); font-weight: 400; max-width: 62ch; }
 .prose p { margin: 0 0 16px; }
 
+/* Compact one-line rows (About page) */
+.rows { list-style: none; margin: 0; padding: 0; }
+.row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 96px; gap: 8px 32px;
+  align-items: baseline; padding: 18px 0; border-top: 1px solid var(--rule);
+}
+.row:first-child { border-top: 0; padding-top: 0; }
+.row-name strong { display: block; font-weight: 500; font-size: 18px; letter-spacing: -0.02em; line-height: 1.3; }
+.row-name span { display: block; font-size: 14px; }
+.row-text { margin: 0; font-size: 15px; line-height: 1.6; }
+.row-dates { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.toolkit {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px;
+  padding: 48px 0 0; border-top: 1px solid var(--rule);
+}
+.toolkit .section-label { margin: 0 0 8px; }
+.toolkit-text { margin: 0; font-size: 15px; line-height: 1.6; }
+
 /* ── Research list ─────────────────────────────────────── */
 .entries { list-style: none; margin: 0; padding: 0; }
 .entry {
@@ -280,6 +299,9 @@ a.contact-row:hover .go svg { transform: translate(4px, -4px); }
   .entry-meta { padding-top: 0; }
   .contact-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; }
   .contact-row .k { grid-column: 1 / -1; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .row-text { grid-column: 1 / -1; grid-row: 2; }
+  .toolkit { grid-template-columns: 1fr; gap: 22px; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }

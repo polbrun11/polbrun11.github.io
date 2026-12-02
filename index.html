@@ -23,76 +23,36 @@ description: "Pol Brun Martí, CFA — MSc Finance at Bayes Business School, Lon
   </figure>
 </section>
 
+{% assign groups = "experience:Experience,education:Education" | split: "," %}
+{% for g in groups %}{% assign gp = g | split: ":" %}{% assign key = gp[0] %}{% assign rows = a[key] %}
 <section class="section line">
-  <h2 class="section-label" data-reveal>Experience</h2>
-  <div class="section-body">
-    {% for x in a.experience %}
-    <article class="item" data-reveal>
-      <div class="item-head">
-        <h3 class="item-title">{{ x.company }}</h3>
-        <span class="item-dates">{{ x.dates }}</span>
-      </div>
-      <p class="item-sub"><span>{{ x.role }}</span><span>{{ x.place }}</span></p>
-      <ul class="points">{% for p in x.points %}<li>{{ p }}</li>{% endfor %}</ul>
-    </article>
+  <h2 class="section-label" data-reveal>{{ gp[1] }}</h2>
+  <ul class="rows">
+    {% for x in rows %}
+    <li class="row" data-reveal style="--d:{{ forloop.index0 }}">
+      <div class="row-name"><strong>{{ x.name }}</strong><span>{{ x.role }}</span></div>
+      <p class="row-text">{{ x.summary }}</p>
+      <span class="row-dates">{{ x.dates }}</span>
+    </li>
     {% endfor %}
-  </div>
+  </ul>
 </section>
+{% endfor %}
 
+{% if a.highlights and a.highlights.size > 0 %}
 <section class="section line">
-  <h2 class="section-label" data-reveal>Education</h2>
-  <div class="section-body">
-    {% for x in a.education %}
-    <article class="item" data-reveal>
-      <div class="item-head">
-        <h3 class="item-title">{{ x.school }}</h3>
-        <span class="item-dates">{{ x.dates }}</span>
-      </div>
-      <p class="item-sub"><span>{{ x.degree }}</span><span>{{ x.place }}</span></p>
-      <ul class="points">{% for p in x.points %}<li>{{ p }}</li>{% endfor %}</ul>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="section line">
-  <h2 class="section-label" data-reveal>Achievements</h2>
-  <div class="section-body">
-    {% for x in a.achievements %}
-    <article class="item" data-reveal>
-      <div class="item-head">
-        <h3 class="item-title">{{ x.title }}</h3>
-        <span class="item-dates">{{ x.dates }}</span>
-      </div>
-      <ul class="points"><li>{{ x.text }}</li></ul>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="section line">
-  <h2 class="section-label" data-reveal>Skills</h2>
-  <div class="section-body" data-reveal>
-    <dl class="kv">
-      {% for g in a.skills %}<dt>{{ g.group }}</dt><dd>{{ g.items | join: ", " }}</dd>{% endfor %}
-    </dl>
-  </div>
-</section>
-
-<section class="section line">
-  <h2 class="section-label" data-reveal>Languages</h2>
-  <div class="section-body" data-reveal>
-    <dl class="kv">
-      {% for l in a.languages %}<dt>{{ l.name }}</dt><dd>{{ l.level }}</dd>{% endfor %}
-    </dl>
-  </div>
-</section>
-
-{% if a.beyond and a.beyond.size > 0 %}
-<section class="section line">
-  <h2 class="section-label" data-reveal>Beyond work</h2>
-  <div class="section-body" data-reveal>
-    <ul class="points" style="margin-top:0">{% for b in a.beyond %}<li>{{ b }}</li>{% endfor %}</ul>
-  </div>
+  <h2 class="section-label" data-reveal>Highlights</h2>
+  <ul class="points" style="margin-top:0">
+    {% for h in a.highlights %}<li data-reveal style="--d:{{ forloop.index0 }}">{{ h }}</li>{% endfor %}
+  </ul>
 </section>
 {% endif %}
+
+<section class="toolkit line">
+  {% for t in a.toolkit %}
+  <div data-reveal style="--d:{{ forloop.index0 }}">
+    <p class="section-label" style="position:static">{{ t.label }}</p>
+    <p class="toolkit-text">{{ t.text }}</p>
+  </div>
+  {% endfor %}
+</section>

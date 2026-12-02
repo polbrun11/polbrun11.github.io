@@ -24,6 +24,7 @@ Personal portfolio for Pol Brun Martí, CFA (MSc Finance, Bayes Business School,
 - Animations matter a lot to him. Keep them smooth and quiet: headline lines rise into place, the photo unveils, content fades up on scroll, lines draw across, underlines slide in on hover, soft fades between pages. Always respect `prefers-reduced-motion`.
 - Must look good on phones (no sideways scrolling; checked at 375px wide).
 - Tone of written copy: humble and accurate.
+- About page must stay **synthesised**: short intro, then one-line rows (name, role, one-sentence summary, years) for Experience and Education, two Highlights, and one compact Tools / Languages / Interests strip. No long bullet lists. High school and volunteering were dropped (they are still in CV.pdf).
 
 ## How the site is organised
 - `_config.yml`: name, contact links (GitHub is empty until he creates an account; Contact then shows "In progress").
