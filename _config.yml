@@ -23,7 +23,7 @@ github: ""
 # ─────────────────────────────────────────────────────────────
 #  Technical settings — no need to change anything below.
 # ─────────────────────────────────────────────────────────────
-url: ""
+url: "https://polbrun11.github.io"
 baseurl: ""
 markdown: kramdown
 kramdown:
