@@ -32,7 +32,7 @@
       <nav class="nav" aria-label="Main">
         {% assign nav = "About:/,Research:/research/,Projects:/projects/,Contact:/contact/" | split: "," %}
         {% for item in nav %}{% assign parts = item | split: ":" %}
-        <a href="{{ parts[1] | relative_url }}"{% if page.url == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+        <a href="{{ parts[1] | relative_url }}"{% if page.url == parts[1] %} aria-current="page"{% endif %}><span class="nb" aria-hidden="true">[</span>{{ parts[0] }}<span class="nb" aria-hidden="true">]</span></a>
         {% endfor %}
       </nav>
     </div>

@@ -89,8 +89,16 @@ a:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-
   transition: transform .6s var(--ease);
 }
 .nav a:hover { color: var(--text); }
-.nav a:hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+.nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 .nav a[aria-current="page"] { color: var(--accent); }
+.nav a[aria-current="page"]::after { display: none; }
+/* Current page shows in brackets, like the name: [About] */
+.nav .nb { display: inline-block; font-weight: 400; opacity: 0; transition: opacity .6s ease, transform .6s var(--ease); }
+.nav .nb:first-child { margin-right: .1em; transform: translateX(-4px); }
+.nav .nb:last-child { margin-left: .1em; transform: translateX(4px); }
+.nav a[aria-current="page"] .nb { opacity: 1; transform: none; animation: nb-in .7s var(--ease) both .15s; }
+@keyframes nb-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nav a[aria-current="page"] .nb { animation: none; } }
 
 /* ── Type ───────────────────────────────────────────────── */
 main { flex: 1; padding-top: var(--mt); padding-bottom: 120px; }
