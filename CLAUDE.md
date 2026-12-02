@@ -11,6 +11,7 @@ Personal portfolio for Pol Brun Martí, CFA (MSc Finance, Bayes Business School,
 - Use only real information from his files or messages. Never invent content, results or numbers. If something is missing, ask.
 - **No CV download** and **no phone number** anywhere on the site. `CV.pdf` and `Headshot.PNG` are private originals: they're excluded in `_config.yml` and `.gitignore` and must stay that way.
 - No dissertation on the site.
+- His Substack is the personal one, https://substack.com/@polbrun. Don't mention or credit "Meridian Research" anywhere.
 - Make a git commit (checkpoint) each time something works.
 
 ## Design preferences (decided Dec 2026)
