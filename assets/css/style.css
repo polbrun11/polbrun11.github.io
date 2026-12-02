@@ -6,8 +6,8 @@
 
 :root {
   --orange: #ff8a1f;      /* top band: header and first view */
-  --bg: #f5f2ec;          /* warm off-white for the reading part */
-  --surface: #ece8e0;
+  --bg: #ffffff;          /* white for the reading part */
+  --surface: #f2f2f2;
   --mt: 72px;             /* space between header and content */
   --text: #0b0a08;        /* near-black text */
   --text-2: #0b0a08;
