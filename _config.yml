@@ -1,20 +1,24 @@
 # ─────────────────────────────────────────────────────────────
-#  SITE SETTINGS — edit the text after each colon.
+#  SITE SETTINGS — edit the text between the quotes.
 #  Leave a value empty ("") to hide it from the site.
 # ─────────────────────────────────────────────────────────────
 
 name: "Pol Brun Martí"
 credential: "CFA"
-tagline: "Finance · Markets · Quantitative research"
+tagline: "Finance, markets and research"
 description: "Pol Brun Martí, CFA — research and quantitative projects in finance."
+location: "London, UK"
 
 # Contact links (shown on the Contact page and in the footer)
 email: "polbrun11@gmail.com"
 linkedin: "https://www.linkedin.com/in/polbrun/"
 substack: "https://meridianresearchinsights.substack.com"
 substack_label: "Meridian Research"
-github: ""          # add your GitHub link here when you have one
-location: "London, UK"
+
+# GitHub: paste your profile link between the quotes once you have one,
+# e.g. "https://github.com/yourname". While empty, the Contact page
+# shows "In progress".
+github: ""
 
 # ─────────────────────────────────────────────────────────────
 #  Technical settings — no need to change anything below.

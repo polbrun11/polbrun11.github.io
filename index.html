@@ -1,0 +1,98 @@
+---
+layout: default
+title: About
+description: "Pol Brun Martí, CFA — MSc Finance at Bayes Business School, London. Research and quantitative projects in finance."
+---
+{% assign a = site.data.about %}
+<section class="hero">
+  <div>
+    <p class="eyebrow" data-reveal>{{ site.tagline }}</p>
+    <h1 class="display">
+      <span class="rise"><span style="--d:0">{{ site.name }}<em>,</em></span></span>
+      <span class="rise"><span style="--d:1"><em>{{ site.credential }}</em></span></span>
+    </h1>
+    <p class="lede" data-reveal style="--d:4">{{ a.intro }}</p>
+    <ul class="facts" data-reveal style="--d:6">
+      <li><span class="k">Based in</span><span class="v">{{ a.location }}</span></li>
+      <li><span class="k">Studying</span><span class="v">MSc Finance, Bayes</span></li>
+      <li><span class="k">Credential</span><span class="v">CFA Charter</span></li>
+    </ul>
+  </div>
+  <figure class="portrait">
+    <img src="{{ a.photo | relative_url }}" alt="Portrait of {{ site.name }}" width="800" height="1000">
+  </figure>
+</section>
+
+<section class="section line">
+  <h2 class="section-label" data-reveal>Experience</h2>
+  <div class="section-body">
+    {% for x in a.experience %}
+    <article class="item" data-reveal>
+      <div class="item-head">
+        <h3 class="item-title">{{ x.company }}</h3>
+        <span class="item-dates">{{ x.dates }}</span>
+      </div>
+      <p class="item-sub"><span>{{ x.role }}</span><span>{{ x.place }}</span></p>
+      <ul class="points">{% for p in x.points %}<li>{{ p }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section line">
+  <h2 class="section-label" data-reveal>Education</h2>
+  <div class="section-body">
+    {% for x in a.education %}
+    <article class="item" data-reveal>
+      <div class="item-head">
+        <h3 class="item-title">{{ x.school }}</h3>
+        <span class="item-dates">{{ x.dates }}</span>
+      </div>
+      <p class="item-sub"><span>{{ x.degree }}</span><span>{{ x.place }}</span></p>
+      <ul class="points">{% for p in x.points %}<li>{{ p }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section line">
+  <h2 class="section-label" data-reveal>Achievements</h2>
+  <div class="section-body">
+    {% for x in a.achievements %}
+    <article class="item" data-reveal>
+      <div class="item-head">
+        <h3 class="item-title">{{ x.title }}</h3>
+        <span class="item-dates">{{ x.dates }}</span>
+      </div>
+      <ul class="points"><li>{{ x.text }}</li></ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section line">
+  <h2 class="section-label" data-reveal>Skills</h2>
+  <div class="section-body" data-reveal>
+    <dl class="kv">
+      {% for g in a.skills %}<dt>{{ g.group }}</dt><dd>{{ g.items | join: ", " }}</dd>{% endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="section line">
+  <h2 class="section-label" data-reveal>Languages</h2>
+  <div class="section-body" data-reveal>
+    <dl class="kv">
+      {% for l in a.languages %}<dt>{{ l.name }}</dt><dd>{{ l.level }}</dd>{% endfor %}
+    </dl>
+  </div>
+</section>
+
+{% if a.beyond and a.beyond.size > 0 %}
+<section class="section line">
+  <h2 class="section-label" data-reveal>Beyond work</h2>
+  <div class="section-body" data-reveal>
+    <ul class="points" style="margin-top:0">{% for b in a.beyond %}<li>{{ b }}</li>{% endfor %}</ul>
+  </div>
+</section>
+{% endif %}

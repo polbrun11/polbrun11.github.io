@@ -8,12 +8,11 @@ photo: "/assets/img/headshot.jpg"
 location: "London, UK"
 
 intro: >-
-  I'm Pol Brun Martí, a CFA charterholder currently studying for an MSc in
-  Finance at Bayes Business School in London. Before that, I spent a year as a
-  private equity analyst at GVC Gaesco in Barcelona, building valuation models
-  and supporting deal execution, after completing a BSc in Economics at Pompeu
-  Fabra University. I write about markets and macro, and I'm building a set of
-  quantitative projects in Python.
+  I'm studying for an MSc in Finance at Bayes Business School in London, and I
+  became a CFA charterholder in 2026. Before that, I spent a year as a private
+  equity analyst at GVC Gaesco in Barcelona, after a BSc in Economics at Pompeu
+  Fabra University. I write occasional pieces on markets for Meridian Research,
+  and I'm starting to build quantitative projects in Python.
 
 education:
   - school: "Bayes Business School"

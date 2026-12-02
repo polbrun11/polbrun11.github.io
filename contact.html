@@ -1,0 +1,29 @@
+---
+layout: default
+title: Contact
+permalink: /contact/
+description: "Contact Pol Brun Martí, CFA."
+---
+<header class="page-head" style="border-bottom:0;padding-bottom:40px">
+  <p class="eyebrow" data-reveal>Contact</p>
+  <h1 class="display"><span class="rise"><span>Get in</span></span><span class="rise"><span style="--d:1"><em>touch</em></span></span></h1>
+  <p class="lede" data-reveal style="--d:3">I'm always glad to hear from people working in markets and research. Email is the best way to reach me.</p>
+</header>
+
+<ul class="contact-list">
+  {% if site.email != "" %}
+  <li class="line" data-reveal style="--d:4"><a class="contact-row" href="mailto:{{ site.email }}"><span class="k">Email</span><span class="v">{{ site.email }}</span><span class="go">{% include arrow.html %}</span></a></li>
+  {% endif %}
+  {% if site.linkedin != "" %}
+  <li class="line" data-reveal style="--d:5"><a class="contact-row" href="{{ site.linkedin }}" target="_blank" rel="me noopener"><span class="k">LinkedIn</span><span class="v">{{ site.linkedin | remove: "https://" | remove: "www." | remove_last: "/" }}</span><span class="go">{% include arrow.html %}</span></a></li>
+  {% endif %}
+  {% if site.substack != "" %}
+  <li class="line" data-reveal style="--d:6"><a class="contact-row" href="{{ site.substack }}" target="_blank" rel="noopener"><span class="k">Substack</span><span class="v">{{ site.substack_label | default: "Substack" }}</span><span class="go">{% include arrow.html %}</span></a></li>
+  {% endif %}
+  {% if site.github != "" %}
+  <li class="line" data-reveal style="--d:7"><a class="contact-row" href="{{ site.github }}" target="_blank" rel="me noopener"><span class="k">GitHub</span><span class="v">{{ site.github | remove: "https://" | remove: "www." | remove_last: "/" }}</span><span class="go">{% include arrow.html %}</span></a></li>
+  {% else %}
+  <li class="line" data-reveal style="--d:7"><div class="contact-row off"><span class="k">GitHub</span><span class="v">In progress</span><span></span></div></li>
+  {% endif %}
+  <li class="line" data-reveal style="--d:8"><div class="contact-row off" style="font-style:normal"><span class="k">Location</span><span class="v" style="font-style:normal;color:var(--text-2)">{{ site.location }}</span><span></span></div></li>
+</ul>

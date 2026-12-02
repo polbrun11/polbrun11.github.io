@@ -1,0 +1,34 @@
+---
+layout: default
+title: Research
+permalink: /research/
+math: true
+description: "Research and write-ups by Pol Brun Martí, CFA."
+---
+<header class="page-head">
+  <p class="eyebrow" data-reveal>Research</p>
+  <h1 class="display"><span class="rise"><span>Papers and</span></span><span class="rise"><span style="--d:1"><em>write-ups</em></span></span></h1>
+  <p class="lede" data-reveal style="--d:3">Pieces on markets, market structure and finance, newest first.</p>
+</header>
+
+{% assign items = site.research | sort: "date" | reverse %}
+<ul class="entries">
+  {% for r in items %}
+  {% if r.pdf and r.pdf != "" %}{% assign main_link = r.pdf | relative_url %}{% else %}{% assign main_link = r.link %}{% endif %}
+  <li class="entry{% unless forloop.first %} line{% endunless %}">
+    <div class="entry-meta" data-reveal>
+      <time datetime="{{ r.date | date: '%Y-%m-%d' }}">{{ r.date | date: "%-d %B %Y" }}</time>
+      {% if r.published_in and r.published_in != "" %}<span class="venue">{{ r.published_in }}</span>{% endif %}
+    </div>
+    <div data-reveal style="--d:1">
+      <h2 class="entry-title">{% if main_link and main_link != "" %}<a href="{{ main_link }}" target="_blank" rel="noopener">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</h2>
+      <div class="entry-body">{{ r.content | markdownify }}</div>
+      {% if r.tags and r.tags.size > 0 %}<ul class="tags">{% for t in r.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>{% endif %}
+      <div class="links">
+        {% if r.pdf and r.pdf != "" %}<a class="arrow ul" href="{{ r.pdf | relative_url }}" target="_blank" rel="noopener">Full paper (PDF) {% include arrow.html %}</a>{% endif %}
+        {% if r.link and r.link != "" %}<a class="arrow ul" href="{{ r.link }}" target="_blank" rel="noopener">{{ r.link_label | default: "Read online" }} {% include arrow.html %}</a>{% endif %}
+      </div>
+    </div>
+  </li>
+  {% endfor %}
+</ul>

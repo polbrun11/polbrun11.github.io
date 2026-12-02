@@ -1,0 +1,60 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+math: true
+description: "Quantitative projects by Pol Brun Martí, CFA: strategies, models, backtests and data analysis."
+---
+<header class="page-head">
+  <p class="eyebrow" data-reveal>Quant projects</p>
+  <h1 class="display"><span class="rise"><span>Models, data</span></span><span class="rise"><span style="--d:1"><em>and backtests</em></span></span></h1>
+  <p class="lede" data-reveal style="--d:3">Trading strategies, models and data analysis, with the methods, results and code behind each.</p>
+</header>
+
+{% assign items = site.projects | sort: "date" | reverse %}
+{% if items.size == 0 %}
+<div class="empty" data-reveal style="--d:4">
+  <p class="display-sm">In preparation.</p>
+  <p>The first projects are being built and will appear here soon. In the meantime, my writing is on the <a class="ul" href="{{ '/research/' | relative_url }}">Research</a> page.</p>
+</div>
+{% else %}
+<div>
+  {% for p in items %}
+  <article class="project{% unless forloop.first %} line{% endunless %}">
+    <div data-reveal>
+      <p class="eyebrow" style="margin-bottom:14px"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%B %Y" }}</time></p>
+      <h2 class="entry-title">{{ p.title }}</h2>
+      <div class="entry-body">{{ p.content | markdownify }}</div>
+    </div>
+
+    {% if p.methods and p.methods.size > 0 %}
+    <div data-reveal>
+      <p class="label">Methods and tools</p>
+      <ul class="tags" style="margin-top:0">{% for m in p.methods %}<li class="tag">{{ m }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    {% if p.results and p.results.size > 0 %}
+    <div data-reveal>
+      <p class="label">Key results</p>
+      <div class="results">
+        {% for r in p.results %}<div class="result"><div class="result-value">{{ r.value }}</div><div class="result-label">{{ r.label }}</div></div>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if p.chart and p.chart != "" %}
+    <figure data-reveal>
+      <img src="{{ p.chart | relative_url }}" alt="{{ p.chart_caption | default: p.title }}" loading="lazy">
+      {% if p.chart_caption and p.chart_caption != "" %}<figcaption>{{ p.chart_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+
+    <div class="links" data-reveal>
+      {% if p.code and p.code != "" %}<a class="arrow ul" href="{{ p.code }}" target="_blank" rel="noopener">View code {% include arrow.html %}</a>{% endif %}
+      {% if p.report and p.report != "" %}<a class="arrow ul" href="{{ p.report | relative_url }}" target="_blank" rel="noopener">Full write-up (PDF) {% include arrow.html %}</a>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
