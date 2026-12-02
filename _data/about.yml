@@ -10,9 +10,10 @@ photo: "/assets/img/headshot.jpg"
 location: "London, UK"
 
 intro: >-
-  MSc Finance student at Bayes Business School and CFA charterholder, with a
-  year in private equity at GVC Gaesco in Barcelona. I write occasional pieces
-  on markets on Substack and I'm starting to build quantitative projects in Python.
+  Markets are an argument about the future, and I enjoy following it closely.
+  After a year in private equity at GVC Gaesco in Barcelona, I moved to London
+  for an MSc in Finance at Bayes. I'm a CFA charterholder, I write about markets
+  on Substack, and I'm learning to test ideas against data.
 
 experience:
   - name: "GVC Gaesco"
@@ -23,7 +24,7 @@ experience:
   - name: "CaixaBank"
     role: "Private Banking Intern"
     dates: "2024"
-    summary: "Account management, KYC updates and investment orders for 40+ private banking clients."
+    summary: "Account management, KYC updates and operations for 40+ private banking clients."
 
   - name: "Brun i Guiu Advocats"
     role: "Accounting Assistant"
