@@ -15,7 +15,7 @@ Personal portfolio for Pol Brun Martí, CFA (MSc Finance, Bayes Business School,
 - Make a git commit (checkpoint) each time something works.
 
 ## Design preferences (decided Dec 2026)
-- **Dark, elegant, minimal, monochrome**: black, white and greys only. No accent colour.
+- **Dark, elegant, minimal.** Colour scheme (Dec 2026): **"Terminal amber"**: warm black `#0b0a08`, warm white text `#f2ede4`, and one amber accent `#ffae1a` used only for small uppercase labels, the active menu item, arrows, bullet dashes and a faint glow at the top of the page. Headlines and body text stay white.
 - He rejected mint green ("tacky") and the "code/terminal" look (monospace labels, `~/paths`, `$ commands`). Don't reintroduce them.
 - Layout: **"Editorial"**, like a magazine profile: big serif headlines, photo beside the name, thin divider lines, lots of space.
 - Font: he wants **Neue Haas Grotesk** everywhere (no serif). It is a paid font, so the stack is "Neue Haas Grotesk Display/Text Pro" (only shows if licensed, e.g. via Adobe Fonts) → "Helvetica Neue" (built into Apple devices, its direct descendant) → "Inter Tight" (free Google font for Windows/Android). Headlines weight 500, tight letter-spacing. Earlier rejected: Instrument Serif, then Source Serif + Roboto.
