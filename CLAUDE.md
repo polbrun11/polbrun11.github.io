@@ -8,6 +8,7 @@ Personal portfolio for Pol Brun Martí, CFA (MSc Finance, Bayes Business School,
 
 ## Hard rules
 - Exactly 4 pages: About (home, `/`), Research, Projects, Contact. Don't add pages.
+  - Planned (Dec 2026): he may later add a 5th **Photography** tab (vintage-camera photos, a curated 12–20, placed last or before Contact) once Projects/Research have more content. Only build it when he asks and supplies the photos.
 - Use only real information from his files or messages. Never invent content, results or numbers. If something is missing, ask.
 - **No CV download** and **no phone number** anywhere on the site. `CV.pdf` and `Headshot.PNG` are private originals: they're excluded in `_config.yml` and `.gitignore` and must stay that way.
 - No dissertation on the site.
@@ -20,6 +21,7 @@ Personal portfolio for Pol Brun Martí, CFA (MSc Finance, Bayes Business School,
 - Layout: **"Editorial"**, like a magazine profile: big serif headlines, photo beside the name, thin divider lines, lots of space.
 - Font: he wants **Neue Haas Grotesk** everywhere (no serif). It is a paid font, so the stack is "Neue Haas Grotesk Display/Text Pro" (only shows if licensed, e.g. via Adobe Fonts) → "Helvetica Neue" (built into Apple devices, its direct descendant) → "Inter Tight" (free Google font for Windows/Android). Headlines weight 500, tight letter-spacing. Earlier rejected: Instrument Serif, then Source Serif + Roboto.
 - All text is one colour (no grey text); hierarchy comes from size and weight.
+- Header name shows as "[Pol Brun Martí]". Menu tabs show brackets around the current page and on hover (no underline). The brackets are his personal mark; the [P] icon matches.
 - His name always reads on one line as **"Pol Brun Martí, CFA"**, never with CFA on a separate line.
 - Animations matter a lot to him. Keep them smooth and quiet: headline lines rise into place, the photo unveils, content fades up on scroll, lines draw across, underlines slide in on hover, soft fades between pages. Always respect `prefers-reduced-motion`.
 - Must look good on phones (no sideways scrolling; checked at 375px wide).
