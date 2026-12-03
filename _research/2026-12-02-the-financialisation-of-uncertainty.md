@@ -1,6 +1,6 @@
 ---
 title: "The Financialisation of Uncertainty"
-date: 2026-11-13
+date: 2026-12-02
 published_in: ""
 tags: ["Prediction markets", "Market structure"]
 link: "https://polbrun.substack.com/p/the-financialisation-of-uncertainty"
