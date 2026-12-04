@@ -23,7 +23,7 @@ description: "Research and write-ups by Pol Brun Martí, CFA."
     <div data-reveal style="--d:1">
       {% if r.image and r.image != "" %}<div class="entry-head">{% endif %}
       <h2 class="entry-title">{% if main_link and main_link != "" %}<a href="{{ main_link }}" target="_blank" rel="noopener">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</h2>
-      {% if r.image and r.image != "" %}<a class="thumb" href="{{ main_link | default: '#' }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{{ r.image | relative_url }}" alt="" width="150" height="83" loading="lazy" style="width:150px;height:auto;max-width:100%"></a>
+      {% if r.image and r.image != "" %}<a class="thumb" href="{{ main_link | default: '#' }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{{ r.image | relative_url }}" alt="" width="210" height="118" loading="lazy" style="width:210px;height:auto;max-width:100%"></a>
       </div>{% endif %}
       <div class="entry-body">{{ r.content | markdownify }}</div>
       {% if r.tags and r.tags.size > 0 %}<ul class="tags">{% for t in r.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>{% endif %}
