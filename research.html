@@ -15,18 +15,16 @@ description: "Research and write-ups by Pol Brun Martí, CFA."
 <ul class="entries">
   {% for r in items %}
   {% if r.pdf and r.pdf != "" %}{% assign main_link = r.pdf | relative_url %}{% else %}{% assign main_link = r.link %}{% endif %}
-  <li class="entry{% if r.image and r.image != "" %} has-image{% endif %}{% unless forloop.first %} line{% endunless %}">
+  <li class="entry{% unless forloop.first %} line{% endunless %}">
     <div class="entry-meta" data-reveal>
       <time datetime="{{ r.date | date: '%Y-%m-%d' }}">{{ r.date | date: "%-d %B %Y" }}</time>
       {% if r.published_in and r.published_in != "" %}<span class="venue">{{ r.published_in }}</span>{% endif %}
     </div>
-    {% if r.image and r.image != "" %}
-    <a class="entry-image" data-reveal style="--d:2" href="{{ main_link | default: '#' }}"{% if main_link and main_link != "" %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">
-      <img src="{{ r.image | relative_url }}" alt="" loading="lazy">
-    </a>
-    {% endif %}
-    <div class="entry-main" data-reveal style="--d:1">
+    <div data-reveal style="--d:1">
+      {% if r.image and r.image != "" %}<div class="entry-head">{% endif %}
       <h2 class="entry-title">{% if main_link and main_link != "" %}<a href="{{ main_link }}" target="_blank" rel="noopener">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</h2>
+      {% if r.image and r.image != "" %}<a class="thumb" href="{{ main_link | default: '#' }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{{ r.image | relative_url }}" alt="" width="150" height="83" loading="lazy" style="width:150px;height:auto;max-width:100%"></a>
+      </div>{% endif %}
       <div class="entry-body">{{ r.content | markdownify }}</div>
       {% if r.tags and r.tags.size > 0 %}<ul class="tags">{% for t in r.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>{% endif %}
       <div class="links">
