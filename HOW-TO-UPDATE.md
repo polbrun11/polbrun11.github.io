@@ -18,6 +18,8 @@ Everything you'd ever want to change lives in plain text files. You never need t
 4. Open it and fill in the parts between the quotes: title, date, summary, link.
 5. Got a PDF? Put it in `assets/papers/` (create the folder the first time) and write its name in the `pdf:` line, e.g. `pdf: "/assets/papers/volatility-and-rates.pdf"`.
 
+6. Got a cover picture (like the Substack illustration)? Put it in `assets/img/research/` and write its name in the `image:` line. It shows to the right of the summary.
+
 The newest paper appears at the top automatically.
 
 ## Add a new quant project

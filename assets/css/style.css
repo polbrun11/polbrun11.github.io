@@ -240,6 +240,14 @@ main.wrap { padding-bottom: 120px; }
 .entry-body { color: var(--text-2); font-weight: 400; max-width: 62ch; }
 .entry-body p { margin: 0 0 12px; }
 
+/* Cover image (the article's Substack illustration), to the right of the text */
+.entry.has-image { grid-template-columns: 180px minmax(0, 1fr) minmax(0, 380px); }
+.entry.has-image .entry-image { grid-column: 3; grid-row: 1; }
+.entry.has-image .entry-main { grid-column: 2; grid-row: 1; }
+.entry-image { display: block; min-width: 0; align-self: start; overflow: hidden; border: 1px solid var(--rule); margin-top: 8px; }
+.entry-image img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ease); }
+.entry-image:hover img { transform: scale(1.03); }
+
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
 .tag { font-size: 12px; color: var(--text-2); border: 1px solid var(--rule-2); border-radius: 999px; padding: 3px 12px; }
 
@@ -317,6 +325,9 @@ a.contact-row:hover .go svg { transform: translate(4px, -4px); }
   .section, .entry { grid-template-columns: 1fr; gap: 18px; }
   .section-label { position: static; margin: 0; }
   .entry-meta { padding-top: 0; }
+  .entry.has-image { grid-template-columns: minmax(0, 1fr); }
+  .entry.has-image .entry-image, .entry.has-image .entry-main { grid-column: auto; grid-row: auto; }
+  .entry-image { margin-top: 0; }
   .contact-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; }
   .contact-row .k { grid-column: 1 / -1; }
   .row { grid-template-columns: minmax(0, 1fr) auto; }
