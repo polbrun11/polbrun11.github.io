@@ -17,10 +17,10 @@ chart_caption: "Default case: an H100 rented at the Ornn index price (3 December
 
 demo: "/projects/gpu-hedge/"
 demo_label: "Try the calculator"
-article: ""          # add the Substack link once "The H100 Has No Price (Yet)" is live
+article: ""          # add the Substack link once "Can You Hedge an AI Chip?" is live
 code: ""
 report: ""
 ---
 CME plans to list futures on the rental price of Nvidia's H100 chip, with monthly contracts running 36 months ahead. The chips are written off over about six years. This calculator shows how much of a chip's income those futures could lock in, and how much falls after they run out.
 
-Pick a chip, a price path (the H100's real market since 2023, Amazon's price list, Polymarket traders' forecast, or your own) and a useful life. Built for my Substack article *The H100 Has No Price (Yet)*.
+Pick a chip, a price path (the H100's real market since 2023, Amazon's price list, Polymarket traders' forecast, or your own) and a useful life. Built for my Substack article *Can You Hedge an AI Chip?*.
