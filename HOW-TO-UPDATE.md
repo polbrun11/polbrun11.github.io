@@ -29,6 +29,8 @@ Same idea, with `project-template.md` and the `_projects` folder. You can fill i
 - **results**: a few key numbers. Only ever put real results here.
 - **chart**: an image in `assets/img/projects/`
 - **code**: your GitHub link
+- **demo**: a page where people can try the project, e.g. `/projects/gpu-hedge/`, with **demo_label** as the button text
+- **article**: a link to a Substack article about it
 
 Any part you leave empty (`""`) is simply hidden. The "In preparation" note disappears as soon as the first project exists.
 

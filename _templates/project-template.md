@@ -20,6 +20,9 @@ results:                             # key numbers — only real results!
 chart: ""            # chart image: put it in assets/img/projects/ and write "/assets/img/projects/file-name.png"
 chart_caption: ""    # one line under the chart
 
+demo: ""             # an interactive page for the project, e.g. "/projects/short-name/"
+demo_label: ""       # its button text, e.g. "Try the calculator"
+article: ""          # a Substack article about it, e.g. "https://polbrun.substack.com/p/..."
 code: ""             # link to the code, e.g. "https://github.com/yourname/project"
 report: ""           # optional PDF write-up: "/assets/papers/file-name.pdf"
 ---

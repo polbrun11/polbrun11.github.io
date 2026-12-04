@@ -1,0 +1,390 @@
+---
+# Built by the Substack article's data/scripts/14_site_page.py from its
+# calculator/index.html. Edit there and re-run, not here.
+layout: default
+title: "What Can a GPU Owner Lock In?"
+permalink: /projects/gpu-hedge/
+nav_current: /projects/
+description: "Interactive calculator: how much of an AI chip's rent falls inside the 36 months that GPU futures would cover, and how much is left unhedged."
+---
+<header class="page-head">
+  <p class="eyebrow" data-reveal>Quant project · Interactive</p>
+  <h1 class="display"><span class="rise"><span>What can a GPU owner</span></span><span class="rise"><span style="--d:1"><em>lock in?</em></span></span></h1>
+  <p class="lede" data-reveal style="--d:3">Futures on AI chips would cover three years. The chips are meant to last six. See how much of a chip’s income can be locked in, and how much can’t.</p>
+</header>
+
+<style>
+.calc { --orange: #ff8a1f;        
+    --orange-dark: #b85400;   
+    --orange-light: #ffe3c7;  
+    --ink: #0b0a08;           
+    --surface: #f2f2f2;       
+    --grey-1: #0b0a08;
+    --grey-2: #0b0a08;
+    --grey-3: #b3b3b3;
+    --grey-4: #dddddd;
+    --rule: rgba(11, 10, 8, .22);
+    --sans: "Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter Tight", Helvetica, Arial, sans-serif; line-height: 1.5; }
+.calc .tool { display: grid; grid-template-columns: 320px 1fr; gap: 40px; padding: 8px 0 48px; border-top: 1px solid var(--rule); padding-top: 32px; }
+@media (max-width: 860px) {
+.calc .tool { grid-template-columns: 1fr; gap: 28px; }
+}
+.calc fieldset { border: 0; padding: 0; margin: 0 0 24px; }
+.calc legend, .calc .label { font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--grey-2); margin-bottom: 10px; padding: 0; }
+.calc .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.calc .seg input { position: absolute; opacity: 0; pointer-events: none; }
+.calc .seg label { padding: 7px 14px; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; font-size: 15px; user-select: none; }
+.calc .seg input:checked + label { background: var(--ink); color: #fff; border-color: var(--ink); }
+.calc .seg input:focus-visible + label { outline: 2px solid var(--orange); outline-offset: 2px; }
+.calc .paths { display: grid; gap: 8px; }
+.calc .paths input { position: absolute; opacity: 0; pointer-events: none; }
+.calc .paths label { display: block; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; cursor: pointer; }
+.calc .paths label strong { display: block; font-weight: 500; font-size: 15px; }
+.calc .paths label span { display: block; font-size: 13px; color: var(--grey-2); line-height: 1.4; margin-top: 2px; }
+.calc .paths input:checked + label { border-color: var(--orange); box-shadow: inset 3px 0 0 var(--orange); background: #fffaf5; }
+.calc .paths input:focus-visible + label { outline: 2px solid var(--orange); outline-offset: 2px; }
+.calc .rent { display: flex; align-items: center; gap: 8px; }
+.calc .rent input { width: 110px; font: inherit; font-size: 18px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; }
+.calc .rent input:focus { outline: 2px solid var(--orange); outline-offset: 1px; border-color: transparent; }
+.calc .hint { font-size: 13px; color: var(--grey-2); margin-top: 6px; }
+.calc .hint button { font: inherit; font-size: 13px; background: none; border: 0; padding: 0; color: var(--orange-dark); text-decoration: underline; cursor: pointer; }
+.calc .slider-row { display: flex; align-items: center; gap: 12px; }
+.calc input[type=range] { flex: 1; accent-color: var(--orange); }
+.calc .slider-val { min-width: 92px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.calc select { font: inherit; font-size: 15px; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; width: 100%; }
+.calc .hidden { display: none !important; }
+.calc .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+@media (max-width: 560px) {
+.calc .stats { grid-template-columns: 1fr; }
+}
+.calc .stat { background: var(--surface); border-radius: 10px; padding: 16px; }
+.calc .stat .v { font-size: 34px; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.calc .stat .v.accent { color: var(--orange-dark); }
+.calc .stat .k { font-size: 13px; color: var(--grey-1); margin-top: 6px; line-height: 1.35; }
+.calc .sentence { font-size: 18px; font-weight: 300; margin: 0 0 18px; max-width: 720px; }
+.calc .sentence b { font-weight: 500; }
+.calc .chart-box { position: relative; }
+.calc svg { display: block; width: 100%; height: auto; overflow: visible; }
+.calc .axis text { font-size: 12px; fill: var(--grey-2); font-family: var(--sans); }
+.calc .axis line { stroke: var(--grey-4); }
+.calc .band-label { font-size: 12px; fill: var(--grey-1); font-family: var(--sans); }
+.calc .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; line-height: 1.4; padding: 8px 10px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); opacity: 0; transition: opacity .1s; }
+.calc .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--grey-1); margin-top: 10px; }
+.calc .legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--orange); vertical-align: middle; margin-right: 6px; }
+.calc .legend i.dash { border-top: 3px dashed var(--orange); }
+.calc .legend i.book { border-top: 2px dashed var(--ink); }
+.calc .legend i.band { height: 12px; border: 0; background: var(--orange-light); }
+.calc .credit { display: flex; justify-content: space-between; font-size: 12px; color: var(--grey-2); margin-top: 10px; gap: 16px; }
+.calc .credit span:last-child { white-space: nowrap; }
+.calc .method { border-top: 1px solid var(--rule); padding: 32px 0 16px; display: grid; grid-template-columns: 320px 1fr; gap: 40px; }
+@media (max-width: 860px) {
+.calc .method { grid-template-columns: 1fr; gap: 8px; }
+}
+.calc .method h2 { font-size: 22px; font-weight: 500; margin: 0; }
+.calc .method ul { margin: 0; padding-left: 18px; color: var(--grey-1); }
+.calc .method li { margin-bottom: 8px; }
+.calc { margin-top: 56px; }
+.calc .tool { border-top: 0; padding-top: 0; }
+.calc .method h2 { font-family: var(--sans); }
+
+.calc-links { border-top: 1px solid var(--rule); padding-top: 28px; }
+</style>
+
+<div class="calc">
+{% raw %}
+<section class="tool" data-reveal style="--d:4">
+    <form id="controls" onsubmit="return false">
+      <fieldset>
+        <legend>Chip</legend>
+        <div class="seg">
+          <input type="radio" name="chip" id="chip-h100" value="H100" checked><label for="chip-h100">H100</label>
+          <input type="radio" name="chip" id="chip-b200" value="B200"><label for="chip-b200">B200</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><label for="start">Rent today ($ per hour)</label></legend>
+        <div class="rent"><span>$</span><input id="start" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+        <div class="hint" id="start-hint"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>How do prices move from here?</legend>
+        <div class="paths">
+          <input type="radio" name="path" id="p-spot" value="spot" checked>
+          <label for="p-spot"><strong>Like the real market</strong><span>The H100’s actual price since 2023: down 82%, then doubled.</span></label>
+          <input type="radio" name="path" id="p-list" value="list">
+          <label for="p-list"><strong>Like the price list</strong><span>Amazon’s list price: flat for two years, then one cut.</span></label>
+          <input type="radio" name="path" id="p-market" value="market">
+          <label for="p-market"><strong>What traders bet</strong><span>Polymarket’s forecast to 2028, then the same trend.</span></label>
+          <input type="radio" name="path" id="p-custom" value="custom">
+          <label for="p-custom"><strong>Pick your own</strong><span>A steady change each year.</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset id="rate-box">
+        <legend><label for="rate">Change each year</label></legend>
+        <div class="slider-row">
+          <input id="rate" type="range" min="-40" max="10" step="1" value="-20">
+          <span class="slider-val" id="rate-val"></span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>How many years should the chip last?</legend>
+        <div class="seg">
+          <input type="radio" name="life" id="life-4" value="4"><label for="life-4">4</label>
+          <input type="radio" name="life" id="life-5" value="5"><label for="life-5">5</label>
+          <input type="radio" name="life" id="life-6" value="6" checked><label for="life-6">6 (CoreWeave)</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><div class="v accent" id="s-inside">–</div><div class="k">of the chip’s income falls in the 3 years futures can cover</div></div>
+        <div class="stat"><div class="v" id="s-book">–</div><div class="k">of the chip’s cost still to pay off when the futures run out</div></div>
+        <div class="stat"><div class="v" id="s-tail">–</div><div class="k">of income per chip that no futures contract can lock in</div></div>
+      </div>
+      <p class="sentence" id="sentence" aria-live="polite"></p>
+      <div class="chart-box" id="chart-box">
+        <svg id="chart" viewBox="0 0 720 360" role="img" aria-labelledby="chart-title"><title id="chart-title">Rent path compared with straight-line book value</title></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="legend">
+        <span><i></i>Rent (today = 100%)</span>
+        <span id="lg-assume"><i class="dash"></i>Assumption</span>
+        <span><i class="book"></i>Cost still to pay off</span>
+        <span><i class="band"></i>Covered by futures</span>
+      </div>
+      <div class="credit"><span id="asof"></span><span>Chart: Pol Brun, CFA</span></div>
+    </div>
+  </section>
+
+<section class="method" data-reveal>
+    <h2>How it works</h2>
+    <ul>
+      <li><b>Income</b> = today’s rent × how prices move × 730 hours a month, assuming the chip is rented around the clock. Power, financing and discounting are left out.</li>
+      <li><b>Covered by futures</b> = the first 36 months, the number of monthly contracts CME plans to list.</li>
+      <li><b>Cost still to pay off</b> assumes the cost is spread evenly over the chip’s life, as companies do in their accounts. CoreWeave uses six years.</li>
+      <li><b>Like the real market</b> replays the H100’s spot price on Amazon (spare capacity sold at a floating price) since August 2023. <b>Like the price list</b> replays Amazon’s H100 list price. After the history ends, the last price is held flat (dashed). Two months in 2026 are missing from Amazon’s data and are filled in.</li>
+      <li><b>What traders bet</b> uses Polymarket’s middle forecast as of 4 December 2026, extended past 2028 at the same rate (dashed).</li>
+      <li>Both histories are the H100’s. Picking the B200 applies them to the B200’s price, as a what-if. Default prices are the Ornn indices of 3 December 2026.</li>
+    </ul>
+  </section>
+{% endraw %}
+</div>
+
+<div class="links calc-links" data-reveal>
+  <a class="arrow ul" href="https://polbrun.substack.com/" target="_blank" rel="noopener">Read the article: The H100 Has No Price (Yet) {% include arrow.html %}</a>
+  <a class="arrow ul" href="{{ '/projects/' | relative_url }}">All projects {% include arrow.html %}</a>
+  <span>Not investment advice.</span>
+</div>
+
+{% raw %}
+<!-- DATA:START (written by data/scripts/11_build_calculator.py from data/calculator_inputs.json; do not edit by hand) -->
+<script id="calc-data" type="application/json">{"generated":"2026-12-04","starting_rent_usd_gpu_hr":{"OCPI-H100":{"value":2.92,"date":"2026-12-03","source":"Ornn OCPI free API"},"OCPI-B200":{"value":8.77,"date":"2026-12-03","source":"Ornn OCPI free API"},"OCPI-A100":{"value":0.99,"date":"2026-12-03","source":"Ornn OCPI free API"},"OCPI-B300":{"value":10.73,"date":"2026-12-03","source":"Ornn OCPI free API"},"OCPI-H200":{"value":6.44,"date":"2026-12-03","source":"Ornn OCPI free API"}},"presets":{"list":{"label":"List-price world (H100 AWS on-demand, from launch)","monthly_multiplier":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.56,0.56,0.56,0.56,0.56,0.56,0.56,0.56,0.56,0.56,0.56,0.56,0.56,0.56,0.56,0.56,0.56,0.56],"interpolated_months":[],"month0":"2023-07-26"},"spot":{"label":"Spot-market world (H100 AWS spot, from first observation)","monthly_multiplier":[1.0,1.0,1.0,1.022,1.02,1.017,1.018,1.006,0.898,0.641,0.485,0.502,0.558,0.544,0.514,0.531,0.494,0.468,0.488,0.242,0.305,0.286,0.315,0.232,0.208,0.246,0.253,0.239,0.226,0.212,0.194,0.192,0.205,0.2253,0.2457,0.266,0.297,0.295,0.296,0.351,0.374],"interpolated_months":[33,34],"month0":"2023-08-04","note":"observed path only; user chooses continuation (assumption); interpolated_months fall in the AWS catalogue gap"},"market":{"label":"Market forecast (Polymarket median / Ornn settle)","months_ahead":[0,1,2,3,6,9,12,24],"multiplier":[1.0205,1.0205,1.024,1.0205,1.0068,0.9452,0.9486,0.6301],"note":"beyond the last contract month: extrapolated at the same rate (labelled)"}},"hedge_horizon_months":{"cme_listings":36,"polymarket_last":24},"accounting_life_years":{"options":[4,5,6],"default":6,"source":"CoreWeave FY2025 10-K, p.97: technology equipment 6 years"}}</script>
+<!-- DATA:END -->
+
+<script>
+(function () {
+  "use strict";
+  const D = JSON.parse(document.getElementById("calc-data").textContent);
+  const HOURS = 730;                                  // GPU-hours per month (CME contract size)
+  const HEDGE = D.hedge_horizon_months.cme_listings;  // 36
+  // "$" rather than en-GB's "US$": the article uses $ throughout
+  const n0 = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
+  const n2 = new Intl.NumberFormat("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtUSD0 = { format: (v) => "$" + n0.format(Math.round(v / 100) * 100) };  // nearest $100: no false precision
+  const fmtUSD2 = { format: (v) => "$" + n2.format(v) };
+  const START = {
+    H100: D.starting_rent_usd_gpu_hr["OCPI-H100"],
+    B200: D.starting_rent_usd_gpu_hr["OCPI-B200"],
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const state = { chip: "H100", start: START.H100.value, path: "spot", after: "flat", rate: -20, life: 6 };
+
+  // ---- rent path: multiplier on today's rent for months 0..n-1, plus whether each month is an assumption
+  function growth(ratePct, months) { return Math.pow(1 + ratePct / 100, months / 12); }
+
+  function buildPath(n) {
+    const mult = [], assumed = [];
+    if (state.path === "custom") {
+      for (let m = 0; m < n; m++) { mult.push(growth(state.rate, m)); assumed.push(true); }
+      return { mult, assumed };
+    }
+    if (state.path === "list" || state.path === "spot") {
+      const obs = D.presets[state.path].monthly_multiplier;
+      const last = obs[obs.length - 1];
+      for (let m = 0; m < n; m++) {
+        if (m < obs.length) { mult.push(obs[m]); assumed.push(false); }
+        else {
+          const k = m - (obs.length - 1);
+          mult.push(state.after === "flat" ? last : last * growth(state.rate, k));
+          assumed.push(true);
+        }
+      }
+      return { mult, assumed };
+    }
+    // market: linear interpolation between Polymarket months, then extend the implied annual rate
+    const xs = D.presets.market.months_ahead, ys = D.presets.market.multiplier;
+    const xEnd = xs[xs.length - 1], yEnd = ys[ys.length - 1];
+    const annual = Math.pow(yEnd / ys[0], 12 / (xEnd - xs[0])) - 1;
+    for (let m = 0; m < n; m++) {
+      if (m <= xEnd) {
+        let i = 0; while (i < xs.length - 1 && xs[i + 1] < m) i++;
+        const x0 = xs[i], x1 = xs[Math.min(i + 1, xs.length - 1)];
+        const y0 = ys[i], y1 = ys[Math.min(i + 1, ys.length - 1)];
+        mult.push(x1 === x0 ? y0 : y0 + (y1 - y0) * (m - x0) / (x1 - x0));
+        assumed.push(false);
+      } else {
+        mult.push(yEnd * Math.pow(1 + annual, (m - xEnd) / 12));
+        assumed.push(true);
+      }
+    }
+    return { mult, assumed, annual };
+  }
+
+  function compute() {
+    const n = state.life * 12;
+    const p = buildPath(n);
+    const dollars = p.mult.map((x) => state.start * x * HOURS);
+    const total = dollars.reduce((a, b) => a + b, 0);
+    const inside = dollars.slice(0, Math.min(HEDGE, n)).reduce((a, b) => a + b, 0);
+    const book36 = Math.max(0, 1 - HEDGE / n);
+    return { n, p, total, inside, tail: total - inside, share: total > 0 ? inside / total : 0, book36 };
+  }
+
+  // ---- chart (plain SVG)
+  const svg = $("chart"), tip = $("tip");
+  // size the drawing to its box so labels stay legible on phones
+  let W = 720, H = 360;
+  const M = { t: 28, r: 16, b: 40, l: 48 };
+  const NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+
+  function draw(r) {
+    W = Math.max(320, Math.min(720, Math.round($("chart-box").clientWidth || 720)));
+    H = W < 520 ? 300 : 360;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    while (svg.lastChild && svg.lastChild.nodeName !== "title") svg.removeChild(svg.lastChild);
+    const rentIdx = r.p.mult.map((x) => x * 100);
+    const book = Array.from({ length: r.n + 1 }, (_, m) => (1 - m / r.n) * 100);
+    const yMax = Math.max(110, Math.ceil(Math.max(...rentIdx) / 25) * 25);
+    const x = (m) => M.l + (m / r.n) * (W - M.l - M.r);
+    const y = (v) => M.t + (1 - v / yMax) * (H - M.t - M.b);
+
+    // hedgeable band
+    el("rect", { x: x(0), y: M.t, width: x(Math.min(HEDGE, r.n)) - x(0), height: H - M.t - M.b, fill: "#ffe3c7" });
+    el("text", { x: x(0) + 8, y: M.t - 10, class: "band-label" }).textContent = W < 520 ? "Covered by futures" : "Covered by futures (3 years)";
+    if (r.n > HEDGE) el("text", { x: x(HEDGE) + 8, y: M.t - 10, class: "band-label" }).textContent = "Not covered";
+
+    // y grid + labels
+    const g = el("g", { class: "axis" });
+    for (let v = 0; v <= yMax; v += 25) {
+      el("line", { x1: M.l, x2: W - M.r, y1: y(v), y2: y(v) }, g);
+      el("text", { x: M.l - 8, y: y(v) + 4, "text-anchor": "end" }, g).textContent = v + "%";
+    }
+    // x labels by year
+    for (let yr = 0; yr <= state.life; yr++) {
+      const t = el("text", { x: x(yr * 12), y: H - M.b + 20, "text-anchor": "middle" }, g);
+      t.textContent = yr === 0 ? "Today" : (W < 520 ? "Y" : "Year ") + yr;
+    }
+    el("line", { x1: M.l, x2: W - M.r, y1: y(0), y2: y(0), stroke: "#b3b3b3" });
+
+    // book value (ink dashed)
+    el("path", { d: book.map((v, m) => (m ? "L" : "M") + x(m) + " " + y(v)).join(" "), fill: "none", stroke: "#0b0a08", "stroke-width": 1.5, "stroke-dasharray": "5 4" });
+
+    // rent: solid where observed/forecast, dashed where assumed
+    function seg(pred, dash) {
+      // draw months where pred holds, plus the first month after each run so the two styles join up
+      let d = "", pen = false;
+      for (let m = 0; m < r.n; m++) {
+        if (pred(m) || (m > 0 && pred(m - 1))) { d += (pen ? "L" : "M") + x(m) + " " + y(rentIdx[m]) + " "; pen = true; }
+        else pen = false;
+      }
+      if (d) el("path", { d, fill: "none", stroke: "#ff8a1f", "stroke-width": 3, "stroke-linejoin": "round", "stroke-dasharray": dash ? "7 5" : "none" });
+    }
+    seg((m) => !r.p.assumed[m], false);
+    seg((m) => r.p.assumed[m], true);
+    $("lg-assume").classList.toggle("hidden", !r.p.assumed.some(Boolean));
+
+    // hover
+    const cursor = el("line", { y1: M.t, y2: H - M.b, stroke: "#0b0a08", "stroke-width": 1, opacity: 0 });
+    const dot = el("circle", { r: 4.5, fill: "#ff8a1f", stroke: "#fff", "stroke-width": 2, opacity: 0 });
+    const hit = el("rect", { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b, fill: "transparent" });
+    function move(evt) {
+      const box = svg.getBoundingClientRect();
+      const px = (evt.clientX - box.left) * (W / box.width);
+      const m = Math.max(0, Math.min(r.n - 1, Math.round(((px - M.l) / (W - M.l - M.r)) * r.n)));
+      cursor.setAttribute("x1", x(m)); cursor.setAttribute("x2", x(m)); cursor.setAttribute("opacity", .35);
+      dot.setAttribute("cx", x(m)); dot.setAttribute("cy", y(rentIdx[m])); dot.setAttribute("opacity", 1);
+      tip.innerHTML = "Month " + m + (m < HEDGE ? " · covered" : " · not covered") +
+        "<br>Rent " + fmtUSD2.format(state.start * r.p.mult[m]) + "/hr (" + Math.round(rentIdx[m]) + "% of today)" +
+        (r.p.assumed[m] ? " · assumption" : "") +
+        "<br>Cost still to pay off " + Math.round(book[m]) + "%";
+      tip.style.left = (x(m) / W) * box.width + "px";
+      tip.style.top = (y(rentIdx[m]) / H) * box.height + "px";
+      tip.style.opacity = 1;
+    }
+    function leave() { cursor.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); tip.style.opacity = 0; }
+    hit.addEventListener("mousemove", move);
+    hit.addEventListener("touchstart", (e) => move(e.touches[0]), { passive: true });
+    hit.addEventListener("touchmove", (e) => move(e.touches[0]), { passive: true });
+    hit.addEventListener("mouseleave", leave);
+  }
+
+  // ---- render
+  function render() {
+    $("rate-box").classList.toggle("hidden", state.path !== "custom");
+    $("rate-val").textContent = (state.rate > 0 ? "+" : state.rate < 0 ? "−" : "") + Math.abs(state.rate) + "% a year";
+
+    const r = compute();
+    const pct = Math.round(r.share * 100);
+    $("s-inside").textContent = pct + "%";
+    $("s-book").textContent = Math.round(r.book36 * 100) + "%";
+    $("s-tail").textContent = fmtUSD0.format(r.tail);
+
+    const yrs = state.life;
+    let s = "Futures can lock in <b>" + pct + "%</b> of what " + (state.chip === "H100" ? "an " : "a ") + state.chip +
+      " earns over " + yrs + " years. ";
+    if (r.n > HEDGE) {
+      s += "The other " + (100 - pct) + "% (about <b>" + fmtUSD0.format(r.tail) + "</b> per chip) comes after the futures run out.";
+    } else {
+      s += "With a " + yrs + "-year life, the futures cover the chip’s whole life.";
+    }
+    $("sentence").innerHTML = s;
+    svg.setAttribute("aria-label", $("sentence").textContent);
+    draw(r);
+  }
+
+  function setStartFromChip() {
+    const s = START[state.chip];
+    state.start = s.value;
+    $("start").value = s.value.toFixed(2);
+    $("start-hint").innerHTML = "Ornn " + state.chip + " index, settled " +
+      new Date(s.date + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + ".";
+  }
+
+  // ---- wire up
+  document.querySelectorAll('input[name="chip"]').forEach((i) => i.addEventListener("change", (e) => { state.chip = e.target.value; setStartFromChip(); render(); }));
+  document.querySelectorAll('input[name="path"]').forEach((i) => i.addEventListener("change", (e) => { state.path = e.target.value; render(); }));
+  document.querySelectorAll('input[name="life"]').forEach((i) => i.addEventListener("change", (e) => { state.life = +e.target.value; render(); }));
+  $("start").addEventListener("input", (e) => { const v = parseFloat(e.target.value.replace(",", ".")); if (v > 0) { state.start = v; render(); } });
+  $("rate").addEventListener("input", (e) => { state.rate = +e.target.value; render(); });
+
+  $("asof").textContent = "Data as of " + new Date(D.generated + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) +
+    ". Sources: Ornn, AWS price-list archive, SkyPilot catalogue, Polymarket, NYMEX, CoreWeave 10-K.";
+  let resizeTimer;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 120); });
+  setStartFromChip();
+  render();
+})();
+</script>
+{% endraw %}
