@@ -52,14 +52,27 @@ description: "Interactive globe: every working satellite in orbit, one dot each.
 .viz .wlegend i { width:12px;height:12px;border-radius:2px;display:inline-block;align-self:center }
 .viz .wlegend b { font-weight:600;font-variant-numeric:tabular-nums;text-align:right }
 .viz .wlegend .unit { display:block;grid-column:1/-1;font-size:12px;padding-top:4px }
-.viz .years { margin-top:14px;border-top:1px solid var(--g4);padding-top:14px }
-.viz .yhead { display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:6px;font-size:14px }
+.viz .years { margin:0 0 26px }
+.viz .yhead { display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:2px;font-size:14px }
 .viz .yhead label { font-weight:600 }
 .viz .yhead output { font-size:22px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:3.2em }
 .viz .play { font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--g4);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer }
 .viz .play[aria-pressed=true] { background:var(--ink);color:#fff;border-color:var(--ink) }
-.viz .hist { display:block;width:100%;height:84px;overflow:visible }
-.viz .hist text { font-size:11px;fill:var(--ink) }
+.viz .ticks { position:relative;height:18px;font-size:12px;font-variant-numeric:tabular-nums }
+.viz .ticks span { position:absolute;top:0;transform:translateX(-50%);white-space:nowrap }
+.viz .ticks span::before { content:"";position:absolute;left:50%;top:-7px;width:1px;height:5px;background:var(--ink) }
+.viz .ticks span:first-child { transform:none;left:0!important }
+.viz .ticks span:first-child::before { left:10px }
+.viz .ticks span:last-child { transform:none;left:auto!important;right:0 }
+.viz .ticks span:last-child::before { left:auto;right:10px }
+.viz .ticks .k { color:var(--do);font-weight:600 }
+.viz .zoom { position:absolute;left:0;bottom:8px;z-index:2;display:flex;flex-direction:column;border:1px solid var(--g4);border-radius:8px;overflow:hidden;background:rgba(255,255,255,.92) }
+.viz .zoom button { font:inherit;font-size:18px;line-height:1;width:36px;height:36px;border:0;background:transparent;color:var(--ink);cursor:pointer }
+.viz .zoom button+button { border-top:1px solid var(--g4) }
+.viz .zoom button:disabled { opacity:.3;cursor:default }
+.viz .zoom .rs { font-size:11px;font-weight:600 }
+.viz .zhint { position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);background:rgba(11,10,8,.82);color:#fff;font-size:14px;padding:10px 16px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap }
+.viz .zhint.on { opacity:1 }
 .viz input[type=range] { -webkit-appearance:none;appearance:none;display:block;width:100%;margin:4px 0 0;height:28px;background:transparent;cursor:pointer }
 .viz input[type=range]::-webkit-slider-runnable-track { height:2px;background:var(--ink) }
 .viz input[type=range]::-moz-range-track { height:2px;background:var(--ink) }
@@ -86,6 +99,15 @@ description: "Interactive globe: every working satellite in orbit, one dot each.
 
 <div class="viz" id="viz" data-reveal style="--d:4">
 {% raw %}
+<div class="years">
+  <div class="yhead">
+    <label for="yr">Show satellites launched up to</label><output id="yrout" for="yr">2026</output>
+    <button type="button" class="play" id="play" aria-pressed="false">Play 1995–2026</button>
+  </div>
+  <input type="range" id="yr" min="1957" max="2026" step="1" value="2026" aria-describedby="yrhelp">
+  <div class="ticks" id="ticks" aria-hidden="true"></div>
+  <p class="sr" id="yrhelp">Counts today's working satellites by the year they were launched. Satellites that have since stopped working or fallen back to Earth are not counted.</p>
+</div>
 <div class="bar">
   <div class="tabs" role="group" aria-label="View">
     <button type="button" data-view="globe" aria-pressed="true">Globe</button><button type="button" data-view="count" aria-pressed="false">Count</button>
@@ -98,24 +120,16 @@ description: "Interactive globe: every working satellite in orbit, one dot each.
   <canvas id="cv" role="img" aria-label="A spinning globe wrapped in 16,930 dots, one per working satellite. Two in every three, the SpaceX Starlinks, are orange and form a dense shell close to the Earth."></canvas>
   <div class="waffle" id="waffle" aria-hidden="true"><div class="grid" id="grid"></div><ul class="wlegend" id="wlegend"></ul></div>
   <button type="button" class="motion" id="motion" aria-pressed="false">Pause motion</button>
+  <div class="zoom" id="zoom" role="group" aria-label="Zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" disabled>&minus;</button><button type="button" class="rs" id="zrs" aria-label="Reset zoom" hidden>1×</button></div>
+  <div class="zhint" id="zhint" aria-hidden="true">Pinch, or hold Ctrl (⌘ on a Mac) and scroll, to zoom</div>
   <p class="scale" id="scale">Low orbits are drawn to scale. Higher ones, like the ring of satellites 36,000 km up, are pulled in so they fit.</p>
   <div class="tip" id="tip" role="status"></div>
 </div>
 </div>
-<p class="hint" id="hint">Drag to turn the globe. Hover or tap a dot to see which satellite it is.</p>
+<p class="hint" id="hint">Drag to turn the globe; pinch or use + and − to zoom. Hover or tap a dot to see which satellite it is.</p>
 <p class="note" id="thin" hidden></p>
 
-<div class="years">
-  <div class="yhead">
-    <label for="yr">Show satellites launched up to</label><output id="yrout" for="yr">2026</output>
-    <button type="button" class="play" id="play" aria-pressed="false">Play 1995–2026</button>
-  </div>
-  <svg class="hist" id="hist" aria-hidden="true"></svg>
-  <input type="range" id="yr" min="1957" max="2026" step="1" value="2026" aria-describedby="yrhelp">
-  <p class="hint" id="yrhelp">Bars: today's working satellites by the year they were launched (orange: Starlink). Satellites that have since stopped working or fallen back to Earth are not counted.</p>
-</div>
-
-<p class="foot"><b>How to read this:</b> each dot is one working satellite, roughly where it was on 6 December 2026, then moved forward along its orbit with time running 100 times faster than real life (a low satellite circles the Earth in about a minute). Positions come from a simple orbit model and are approximate, fine for a picture, not for tracking.<br>
+<p class="foot"><b>How to read this:</b> each dot is one working satellite, roughly where it was on 6 December 2026, then moved forward along its orbit with time running 100 times faster than real life (a low satellite circles the Earth in about a minute). Positions come from a simple orbit model and are approximate, fine for a picture, not for tracking. The year slider shows today's working satellites by the year they were launched: ones that have since stopped working or fallen back to Earth are not counted.<br>
 "Working" means on CelesTrak's active list: satellites reported to be operating, fully or partly, or kept as spares. Starlink, OneWeb and Kuiper are identified by name. China counts every satellite registered to the People's Republic of China, including its Qianfan and Guowang internet networks.<br>
 Source: CelesTrak (orbital data and satellite catalogue, 6 Dec 2026); Natural Earth; NPR and CBS News (SpaceX listing, 12 June 2026) · Chart: Pol Brun, CFA</p>
 
@@ -225,6 +239,8 @@ Source: CelesTrak (orbital data and satellite catalogue, 6 Dec 2026); Natural Ea
   var tSim = 0, running = !reduce && !THUMB && !STILL, visible = true, userPaused = reduce;
   var dragging = false, idleUntil = 0, hoverK = -1, pinK = -1, thin = 1;
   var W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1, dot = 1.8;
+  // Zoom: R0/cx0/cy0 are the unzoomed globe; zk scales it, (ox, oy) shifts it so the point under the cursor stays put.
+  var R0 = 0, cx0 = 0, cy0 = 0, dot0 = 1.8, zk = 1, ox = 0, oy = 0, ZMAX = 6;
   if (THUMB) { lam = 35; phi = -24; }
 
   var proj = d3.geoOrthographic().clipAngle(90).precision(0);   // 110m outlines are fine enough without resampling
@@ -237,12 +253,68 @@ Source: CelesTrak (orbital data and satellite catalogue, 6 Dec 2026); Natural Ea
     W = b.width; H = b.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     var narrow = W < 560;
-    R = THUMB ? H / 2 / 1.12 : Math.min(H / 2 / 1.3, W / 2 / (narrow ? 1.32 : 1.95));
-    cx = W / 2 + (THUMB ? W * 0.21 : (narrow ? 0 : W * 0.06)); cy = H / 2;
-    dot = narrow ? 1.5 : (THUMB ? 2.0 : 1.8);
-    proj.scale(R).translate([cx, cy]);
+    R0 = THUMB ? H / 2 / 1.12 : Math.min(H / 2 / 1.3, W / 2 / (narrow ? 1.32 : 1.95));
+    cx0 = W / 2 + (THUMB ? W * 0.21 : (narrow ? 0 : W * 0.06)); cy0 = H / 2;
+    dot0 = narrow ? 1.5 : (THUMB ? 2.0 : 1.8);
+    applyZoom();
     draw();
   }
+
+  // ---------- zoom ----------
+  var zin = $("zin"), zout = $("zout"), zrs = $("zrs"), callout = $("callout"), scaleNote = $("scale");
+  function applyZoom() {
+    var lim = R0 * (zk - 1);                        // keep the globe on screen: no drifting off at 1x
+    ox = Math.max(-lim, Math.min(lim, ox)); oy = Math.max(-lim, Math.min(lim, oy));
+    R = R0 * zk; cx = cx0 + ox; cy = cy0 + oy;
+    dot = dot0 * Math.min(1 + (zk - 1) * 0.3, 2.4); // dots grow a little as you zoom in
+    proj.scale(R).translate([cx, cy]);
+    var zoomed = zk > 1.02;
+    zin.disabled = zk >= ZMAX - 0.01; zout.disabled = !zoomed; zrs.hidden = !zoomed;
+    zrs.textContent = (Math.round(zk * 10) / 10) + "×";
+    callout.style.opacity = zoomed && W >= 760 ? 0 : 1;   // the big number would sit on top of the dots
+    scaleNote.style.opacity = zoomed || view !== "globe" ? 0 : 1;
+    stage.style.touchAction = zoomed ? "none" : "pan-y"; // zoomed in, a finger turns the globe both ways
+  }
+  function zoomAt(nk, mx, my) {
+    nk = Math.max(1, Math.min(ZMAX, nk));
+    var f = nk / zk;
+    ox = mx - cx0 - (mx - cx0 - ox) * f; oy = my - cy0 - (my - cy0 - oy) * f;
+    zk = nk; applyZoom();
+    idleUntil = zk > 1.02 ? 1e15 : performance.now() + 1500;   // no auto-spin while zoomed in
+    if (!running || !visible) draw();
+  }
+  var zAnim = 0;
+  function zoomTo(nk, mx, my) {                     // smooth zoom for buttons and double-click
+    if (zAnim) cancelAnimationFrame(zAnim);
+    if (mx == null) { mx = cx0; my = cy0; }
+    var from = zk, to = Math.max(1, Math.min(ZMAX, nk)), t0 = performance.now(), dur = reduce ? 0 : 380;
+    if (to === 1) { var ox0 = ox, oy0 = oy; }
+    (function step(now) {
+      var p = dur ? Math.min(1, (now - t0) / dur) : 1, e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      zoomAt(from * Math.pow(to / from, e), mx, my);
+      if (to === 1) { ox = ox0 * (1 - e); oy = oy0 * (1 - e); applyZoom(); if (!running || !visible) draw(); }
+      zAnim = p < 1 ? requestAnimationFrame(step) : 0;
+    })(t0);
+  }
+  zin.addEventListener("click", function () { zoomTo(zk * 1.8); });
+  zout.addEventListener("click", function () { zoomTo(zk / 1.8 < 1.1 ? 1 : zk / 1.8); });
+  zrs.addEventListener("click", function () { zoomTo(1); });
+  var zhint = $("zhint"), zhintT = 0;
+  cv.addEventListener("wheel", function (ev) {
+    if (view !== "globe") return;
+    if (!(ev.ctrlKey || ev.metaKey)) {               // plain scrolling keeps scrolling the page
+      zhint.classList.add("on"); clearTimeout(zhintT);
+      zhintT = setTimeout(function () { zhint.classList.remove("on"); }, 1400);
+      return;
+    }
+    ev.preventDefault(); zhint.classList.remove("on");
+    var p = local(ev), dy = ev.deltaY * (ev.deltaMode === 1 ? 33 : 1);
+    zoomAt(zk * Math.exp(-dy * 0.003), p[0], p[1]);
+  }, { passive: false });
+  cv.addEventListener("dblclick", function (ev) {
+    if (view !== "globe") return;
+    var p = local(ev); zoomTo(ev.shiftKey ? zk / 2 : zk * 2, p[0], p[1]);
+  });
 
   // ---------- drawing ----------
   function project() {
@@ -251,8 +323,10 @@ Source: CelesTrak (orbital data and satellite catalogue, 6 Dec 2026); Natural Ea
     for (var k = 0; k < N; k++) {
       var x1 = X[k] * ca - Y[k] * sa, y1 = X[k] * sa + Y[k] * ca, z1 = Z[k];
       var d = x1 * cp - z1 * sp, z2 = z1 * cp + x1 * sp;
-      PX[k] = cx + R * y1; PY[k] = cy - R * z2; DEP[k] = d;
-      VIS[k] = (d > 0 || y1 * y1 + z2 * z2 > 1) ? (d > 0 ? 2 : 1) : 0;
+      var px = cx + R * y1, py = cy - R * z2;
+      PX[k] = px; PY[k] = py; DEP[k] = d;
+      VIS[k] = (px < -4 || py < -4 || px > W + 4 || py > H + 4) ? 0      // off screen when zoomed in
+             : (d > 0 || y1 * y1 + z2 * z2 > 1) ? (d > 0 ? 2 : 1) : 0;
     }
   }
   function isOn(k) { return on[grp[k]] && yr[k] <= year && rankInG[k] % thin === 0; }
@@ -341,19 +415,34 @@ Source: CelesTrak (orbital data and satellite catalogue, 6 Dec 2026); Natural Ea
   }
 
   // ---------- pointer: drag to turn, hover/tap to identify ----------
-  var down = null;
+  var down = null, touches = new Map(), pinch = null;
   function local(ev) { var b = cv.getBoundingClientRect(); return [ev.clientX - b.left, ev.clientY - b.top]; }
   cv.addEventListener("pointerdown", function (ev) {
-    var p = local(ev); down = { x: p[0], y: p[1], lam: lam, phi: phi, moved: false, id: ev.pointerId, type: ev.pointerType };
+    var p = local(ev);
+    if (ev.pointerType !== "mouse") touches.set(ev.pointerId, p);
+    if (touches.size === 2) {                          // second finger: pinch to zoom
+      var q = Array.from(touches.values());
+      pinch = { d: Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) || 1, k: zk };
+      down = null; dragging = true; pinK = hoverK = -1;
+      touches.forEach(function (v, id) { try { cv.setPointerCapture(id); } catch (e) {} });
+      return;
+    }
+    down = { x: p[0], y: p[1], lam: lam, phi: phi, moved: false, id: ev.pointerId, type: ev.pointerType };
   });
   cv.addEventListener("pointermove", function (ev) {
     var p = local(ev);
+    if (touches.has(ev.pointerId)) touches.set(ev.pointerId, p);
+    if (pinch && touches.size === 2) {
+      var q = Array.from(touches.values()), d = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]);
+      zoomAt(pinch.k * d / pinch.d, (q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2);
+      return;
+    }
     if (down && down.id === ev.pointerId) {
       var dx = p[0] - down.x, dy = p[1] - down.y;
       if (!down.moved && Math.hypot(dx, dy) > 5) { down.moved = true; dragging = true; cv.classList.add("drag"); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} }
       if (down.moved) {
         lam = down.lam + dx / R * 57.3 * 0.9;
-        if (down.type === "mouse") phi = Math.max(-75, Math.min(75, down.phi - dy / R * 57.3 * 0.9));
+        if (down.type === "mouse" || zk > 1.02) phi = Math.max(-75, Math.min(75, down.phi - dy / R * 57.3 * 0.9));
         idleUntil = performance.now() + 3500; if (!running) draw();
       }
       return;
@@ -365,6 +454,8 @@ Source: CelesTrak (orbital data and satellite catalogue, 6 Dec 2026); Natural Ea
     }
   });
   function endDrag(ev) {
+    touches.delete(ev.pointerId);
+    if (pinch) { if (touches.size < 2) { pinch = null; dragging = false; } return; }   // no tap after a pinch
     if (!down) return;
     if (!down.moved && ev.type === "pointerup") {      // a tap or click: pin the nearest satellite
       var p = local(ev), k = pick(p[0], p[1], down.type === "mouse" ? 10 : 22);
@@ -383,7 +474,7 @@ Source: CelesTrak (orbital data and satellite catalogue, 6 Dec 2026); Natural Ea
     if (!running || !visible || view !== "globe") return;
     var dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now;
     tSim += dt * SPEED;
-    if (!dragging && now > idleUntil && view === "globe") lam += dt * 4;
+    if (!dragging && now > idleUntil && view === "globe" && zk <= 1.02) lam += dt * 4;
     var t0 = performance.now();
     if (view === "globe") draw();
     measure(dt, performance.now() - t0);
@@ -463,7 +554,6 @@ Source: CelesTrak (orbital data and satellite catalogue, 6 Dec 2026); Natural Ea
     $("wlegend").innerHTML = S.groups.map(function (lab, g) {
       return "<li style=\"text-decoration:" + (on[g] ? "none" : "line-through") + "\"><i style=\"background:" + COL[g] + "\"></i><span>" + lab + "</span><b>" + fmt(counts[g]) + "</b></li>";
     }).join("") + "<li><span class=\"unit\">One square = 100 satellites" + (year < 2026 ? ", launched up to " + year : "") + "</span></li>";
-    drawHist();
     if (!running || view !== "globe") draw();
   }
 
@@ -476,8 +566,8 @@ Source: CelesTrak (orbital data and satellite catalogue, 6 Dec 2026); Natural Ea
       var g = view === "globe";
       cv.style.opacity = g ? 1 : 0; cv.style.pointerEvents = g ? "" : "none";
       waffle.classList.toggle("on", !g); waffle.setAttribute("aria-hidden", String(g));
-      motionBtn.style.visibility = g ? "" : "hidden"; $("scale").style.opacity = g ? 1 : 0;
-      $("hint").textContent = g ? "Drag to turn the globe. Hover or tap a dot to see which satellite it is."
+      motionBtn.style.visibility = g ? "" : "hidden"; $("zoom").style.visibility = g ? "" : "hidden"; applyZoom();
+      $("hint").textContent = g ? "Drag to turn the globe; pinch or use + and − to zoom. Hover or tap a dot to see which satellite it is."
                                : "Each square is 100 working satellites, coloured by owner.";
       if (!g) { tip.style.opacity = 0; hoverK = pinK = -1; }
       // squares grow in one after another
@@ -488,35 +578,18 @@ Source: CelesTrak (orbital data and satellite catalogue, 6 Dec 2026); Natural Ea
     });
   });
 
-  // ---------- launch-year histogram + slider ----------
-  var hist = $("hist"), NS = "http://www.w3.org/2000/svg", Y0 = 1957, Y1 = 2026;
-  var byYear = [];
-  for (var y = Y0; y <= Y1; y++) byYear.push([0, 0, 0, 0]);
-  for (i = 0; i < N; i++) byYear[yr[i] - Y0][grp[i]]++;
-  var maxY = d3.max(byYear, function (r) { return r[0] + r[1] + r[2] + r[3]; });
-  function drawHist() {
-    var w = hist.getBoundingClientRect().width || 600, h = 84, top = 14, bot = 18, bw = w / (Y1 - Y0 + 1);
-    var sy = function (v) { return v / maxY * (h - top - bot); };
-    var out = [];
-    byYear.forEach(function (r, j) {
-      var yb = h - bot, op = (Y0 + j) <= year ? 1 : 0.18;
-      for (var g = 3; g >= 0; g--) {
-        if (!r[g]) continue; var hh = sy(r[g]);
-        out.push("<rect x=\"" + (j * bw + bw * 0.1).toFixed(1) + "\" y=\"" + (yb - hh).toFixed(1) + "\" width=\"" + (bw * 0.8).toFixed(1) + "\" height=\"" + hh.toFixed(1) +
-          "\" fill=\"" + COL[g] + "\" opacity=\"" + op + "\" style=\"transition:opacity .3s\"></rect>");
-        yb -= hh;
-      }
-    });
-    var xs = function (y) { return (y - Y0 + 0.5) * bw; };
-    out.push("<line x1=\"0\" x2=\"" + w + "\" y1=\"" + (h - bot) + "\" y2=\"" + (h - bot) + "\" stroke=\"#0B0A08\" stroke-width=\".8\"></line>");
-    (w < 520 ? [1957, 1990, 2026] : [1957, 1980, 2000, 2019, 2026]).forEach(function (y) {
-      var anchor = y === 1957 ? "start" : (y === 2026 ? "end" : "middle"), x = y === 1957 ? 0 : (y === 2026 ? w : xs(y));
-      out.push("<text x=\"" + x + "\" y=\"" + (h - 4) + "\" text-anchor=\"" + anchor + "\">" + y + "</text>");
-    });
-    var peak = byYear[2025 - Y0], pk = peak[0] + peak[1] + peak[2] + peak[3];
-    out.push("<text x=\"" + (xs(2025) - bw) + "\" y=\"" + (h - bot - sy(pk) + 10) + "\" text-anchor=\"end\">" + pk.toLocaleString("en-GB") + " launched in 2025</text>");
-    hist.setAttribute("viewBox", "0 0 " + w + " " + h);
-    hist.innerHTML = out.join("");
+  // ---------- launch-year slider: the line, the handle and a few year marks ----------
+  var ticksEl = $("ticks"), Y0 = 1957, Y1 = 2026, tickW = -1;
+  function drawTicks() {
+    var w = ticksEl.getBoundingClientRect().width || 600;
+    var set = w < 520 ? [1957, 1980, 2000, 2026] : [1957, 1970, 1980, 1990, 2000, 2010, 2019, 2026];
+    if (w < 520 === tickW < 520 && tickW > 0) return;    // same set as before: nothing to redraw
+    tickW = w;
+    // The handle (20px wide) travels from 10px to (width - 10px): place marks on the same scale.
+    ticksEl.innerHTML = set.map(function (y) {
+      var f = (y - Y0) / (Y1 - Y0);
+      return "<span" + (y === 2019 ? " class=\"k\"" : "") + " style=\"left:calc(10px + (100% - 20px) * " + f.toFixed(4) + ")\">" + y + "</span>";
+    }).join("");
   }
   var range = $("yr"), yrout = $("yrout");
   function setYear(v) {
@@ -545,11 +618,11 @@ Source: CelesTrak (orbital data and satellite catalogue, 6 Dec 2026); Natural Ea
     return "<tr><td>" + lab + "</td><td>" + all[g].toLocaleString("en-GB") + "</td><td>" + (all[g] / N * 100).toFixed(1) + "%</td></tr>";
   }).join("");
 
-  if ("ResizeObserver" in window) new ResizeObserver(function () { resize(); drawHist(); }).observe(stage);
-  window.addEventListener("resize", function () { resize(); drawHist(); });
+  if ("ResizeObserver" in window) new ResizeObserver(function () { resize(); drawTicks(); }).observe(stage);
+  window.addEventListener("resize", function () { resize(); drawTicks(); });
   var q = new URLSearchParams(location.search);
   if (q.get("year") && +q.get("year") >= Y0 && +q.get("year") <= Y1) year = +q.get("year"), range.value = year, yrout.textContent = year;
-  resize(); update();
+  resize(); drawTicks(); update();
   if (q.get("view") === "count") viz.querySelector('.tabs button[data-view="count"]').click();
   start();
 })();
