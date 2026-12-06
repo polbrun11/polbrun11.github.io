@@ -1,0 +1,142 @@
+---
+# Built by the Substack article's data/scripts/07_site_page.py
+# (Substack Channel/articles/2026-12-20-why-banks-shrink-on-new-years-eve/) from its
+# interactive/gsib-bubbles.html. Edit there and re-run, not here.
+layout: default
+title: "The 29 Banks in the Photo"
+permalink: /projects/g-sibs/
+nav_current: /projects/
+description: "Interactive bubble chart: the 29 global systemically important banks by total assets and capital surcharge."
+---
+<header class="page-head">
+  <p class="eyebrow" data-reveal>Chart · Interactive</p>
+  <h1 class="display"><span class="rise"><span>The 29 banks in the photo</span></span><span class="rise"><span style="--d:1"><em>hold $78 trillion</em></span></span></h1>
+  <p class="lede" data-reveal style="--d:3">Each bubble is one of the world's 29 most important banks, sized by total assets. The darker the orange, the bigger its capital surcharge. ICBC is the biggest, but JPMorgan pays the highest surcharge: size is only one of the five things the score counts.</p>
+</header>
+
+<style>
+.bub { --or:#FF8A1F;--do:#B85400;--lo:#FFE3C7;--ink:#0B0A08;--txt:#3C3C3C;--g1:#0b0a08;--g2:#B3B3B3;--gr:#DDDDDD; line-height: 1.5; }
+.bub .bar { display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin:0 0 6px }
+.bub .tabs { display:inline-flex;border:1px solid var(--gr);border-radius:8px;overflow:hidden }
+.bub .tabs button { font:inherit;font-size:14px;padding:8px 14px;border:0;background:#fff;color:var(--txt);cursor:pointer }
+.bub .tabs button+button { border-left:1px solid var(--gr) }
+.bub .tabs button[aria-pressed=true] { background:var(--ink);color:#fff }
+.bub .tabs button:focus-visible { outline:2px solid var(--or);outline-offset:-2px }
+.bub .legend { display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px }
+.bub .legend span { display:inline-flex;align-items:center;gap:6px }
+.bub .legend i { width:13px;height:13px;border-radius:50%;display:inline-block }
+.bub .chart { position:relative }
+.bub svg { display:block;width:100%;height:auto;touch-action:manipulation }
+.bub .node { transition:transform .8s cubic-bezier(.4,0,.2,1);cursor:pointer }
+.bub .node circle { stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke }
+.bub .node:hover circle, .bub .node.on circle { stroke:var(--ink);stroke-width:2px }
+.bub .node text { pointer-events:none;text-anchor:middle;dominant-baseline:central }
+.bub .clab { font-size:14px;font-weight:700;fill:var(--ink);text-anchor:middle;transition:opacity .5s }
+.bub .tip { position:absolute;pointer-events:none;background:#fff;border:1px solid var(--gr);box-shadow:0 4px 14px rgba(0,0,0,.12);
+ border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.45;min-width:190px;opacity:0;transition:opacity .15s }
+.bub .tip b { display:block;color:var(--ink);font-size:14px;margin-bottom:2px }
+.bub .tip .v { font-size:18px;font-weight:700;color:var(--ink) }
+.bub .tip .s { color:var(--do);font-weight:600 }
+.bub .tip .d { color:var(--g1);font-size:12px }
+.bub .foot { font-size:12px;line-height:1.55;color:var(--g1);margin:14px 0 0;max-width:860px }
+.bub .hint { font-size:12px;color:var(--g1);margin:2px 0 0 }
+.bub table.sr { position:absolute;left:-9999px }
+.bub { margin-top: 56px; }
+.bub-links { border-top: 1px solid rgba(11, 10, 8, .22); padding-top: 28px; margin-top: 32px; }
+</style>
+
+<div class="bub" data-reveal style="--d:4">
+{% raw %}
+<div class="bar">
+  <div class="tabs" role="group" aria-label="Arrange the banks">
+    <button data-mode="all" aria-pressed="true">All 29</button><button data-mode="region" aria-pressed="false">By region</button><button data-mode="bucket" aria-pressed="false">By surcharge</button>
+  </div>
+  <div class="legend" id="legend"></div>
+</div>
+<p class="hint" id="hint">Hover over a bubble for details.</p>
+<div class="chart" id="chart"><svg id="svg" role="img" aria-labelledby="svgt"><title id="svgt">Bubble chart of the 29 global systemically important banks by total assets</title><g id="nodes" style="transform-origin:0 0;transition:transform .8s cubic-bezier(.4,0,.2,1)"></g><g id="clabs"></g></svg><div class="tip" id="tip"></div></div>
+<p class="foot">Total assets as reported, in US dollars at ECB reference rates on each bank's reporting date: 31 Dec 2025 for most banks, 31 Oct 2025 for Canada and 31 Mar 2026 for Japan, the dates the FSB used. US accounting nets more derivatives than IFRS, so US banks look smaller than they would under European rules.<br>Surcharge buckets are from the FSB's 2026 list (end-2025 data), as a share of risk-weighted assets; bucket 5 (3.5%) is empty.<br>Source: Company filings; FSB (Nov 2026); ECB · Chart: Pol Brun, CFA · <a href="https://polbrun.substack.com" style="color:inherit">polbrun.substack.com</a></p>
+<table class="sr" id="sr"><caption>Total assets of the 29 G-SIBs</caption><thead><tr><th>Bank</th><th>Region</th><th>Bucket</th><th>Total assets (USD bn)</th></tr></thead><tbody></tbody></table>
+{% endraw %}
+</div>
+
+<div class="links bub-links" data-reveal>
+  <a class="arrow ul" href="{{ '/projects/' | relative_url }}">All projects {% include arrow.html %}</a>
+  <span>Not investment advice.</span>
+</div>
+
+{% raw %}
+<script>
+const D={"nodes": [{"bank": "Industrial and Commercial Bank of China", "label": "ICBC", "country": "China", "region": "China", "bucket": 3, "sur": 2.0, "usd": 7639, "date": "2025-12-31", "r": 87.4}, {"bank": "Agricultural Bank of China", "label": "ABC", "country": "China", "region": "China", "bucket": 2, "sur": 1.5, "usd": 6968, "date": "2025-12-31", "r": 83.47}, {"bank": "China Construction Bank", "label": "CCB", "country": "China", "region": "China", "bucket": 2, "sur": 1.5, "usd": 6518, "date": "2025-12-31", "r": 80.73}, {"bank": "Bank of China", "label": "Bank of China", "country": "China", "region": "China", "bucket": 2, "sur": 1.5, "usd": 5479, "date": "2025-12-31", "r": 74.02}, {"bank": "JPMorgan Chase", "label": "JPMorgan", "country": "US", "region": "US", "bucket": 4, "sur": 2.5, "usd": 4425, "date": "2025-12-31", "r": 66.52}, {"bank": "Bank of America", "label": "BofA", "country": "US", "region": "US", "bucket": 3, "sur": 2.0, "usd": 3412, "date": "2025-12-31", "r": 58.41}, {"bank": "BNP Paribas", "label": "BNP Paribas", "country": "France", "region": "Europe", "bucket": 3, "sur": 2.0, "usd": 3282, "date": "2025-12-31", "r": 57.29}, {"bank": "HSBC", "label": "HSBC", "country": "UK", "region": "Europe", "bucket": 3, "sur": 2.0, "usd": 3233, "date": "2025-12-31", "r": 56.86}, {"bank": "Groupe Crédit Agricole", "label": "Crédit Agricole", "country": "France", "region": "Europe", "bucket": 2, "sur": 1.5, "usd": 3151, "date": "2025-12-31", "r": 56.13}, {"bank": "Mitsubishi UFJ FG", "label": "MUFG", "country": "Japan", "region": "Japan", "bucket": 1, "sur": 1.0, "usd": 2668, "date": "2026-03-31", "r": 51.65}, {"bank": "Citigroup", "label": "Citi", "country": "US", "region": "US", "bucket": 3, "sur": 2.0, "usd": 2657, "date": "2025-12-31", "r": 51.55}, {"bank": "Bank of Communications", "label": "BoCom", "country": "China", "region": "China", "bucket": 1, "sur": 1.0, "usd": 2221, "date": "2025-12-31", "r": 47.13}, {"bank": "Santander", "label": "Santander", "country": "Spain", "region": "Europe", "bucket": 1, "sur": 1.0, "usd": 2194, "date": "2025-12-31", "r": 46.84}, {"bank": "Wells Fargo", "label": "Wells Fargo", "country": "US", "region": "US", "bucket": 1, "sur": 1.0, "usd": 2149, "date": "2025-12-31", "r": 46.36}, {"bank": "Barclays", "label": "Barclays", "country": "UK", "region": "Europe", "bucket": 2, "sur": 1.5, "usd": 2079, "date": "2025-12-31", "r": 45.6}, {"bank": "Sumitomo Mitsui FG", "label": "SMFG", "country": "Japan", "region": "Japan", "bucket": 1, "sur": 1.0, "usd": 2059, "date": "2026-03-31", "r": 45.38}, {"bank": "Groupe BPCE", "label": "BPCE", "country": "France", "region": "Europe", "bucket": 1, "sur": 1.0, "usd": 1934, "date": "2025-12-31", "r": 43.98}, {"bank": "Mizuho FG", "label": "Mizuho", "country": "Japan", "region": "Japan", "bucket": 1, "sur": 1.0, "usd": 1849, "date": "2026-03-31", "r": 43.0}, {"bank": "Société Générale", "label": "SocGen", "country": "France", "region": "Europe", "bucket": 1, "sur": 1.0, "usd": 1817, "date": "2025-12-31", "r": 42.63}, {"bank": "Goldman Sachs", "label": "Goldman", "country": "US", "region": "US", "bucket": 2, "sur": 1.5, "usd": 1809, "date": "2025-12-31", "r": 42.53}, {"bank": "Deutsche Bank", "label": "Deutsche", "country": "Germany", "region": "Europe", "bucket": 1, "sur": 1.0, "usd": 1692, "date": "2025-12-31", "r": 41.13}, {"bank": "Royal Bank of Canada", "label": "RBC", "country": "Canada", "region": "Canada", "bucket": 1, "sur": 1.0, "usd": 1658, "date": "2025-10-31", "r": 40.72}, {"bank": "UBS", "label": "UBS", "country": "Switzerland", "region": "Europe", "bucket": 2, "sur": 1.5, "usd": 1617, "date": "2025-12-31", "r": 40.21}, {"bank": "Toronto-Dominion Bank", "label": "TD", "country": "Canada", "region": "Canada", "bucket": 1, "sur": 1.0, "usd": 1493, "date": "2025-10-31", "r": 38.64}, {"bank": "Morgan Stanley", "label": "Morgan Stanley", "country": "US", "region": "US", "bucket": 1, "sur": 1.0, "usd": 1420, "date": "2025-12-31", "r": 37.68}, {"bank": "ING", "label": "ING", "country": "Netherlands", "region": "Europe", "bucket": 1, "sur": 1.0, "usd": 1246, "date": "2025-12-31", "r": 35.3}, {"bank": "Standard Chartered", "label": "StanChart", "country": "UK", "region": "Europe", "bucket": 1, "sur": 1.0, "usd": 920, "date": "2025-12-31", "r": 30.33}, {"bank": "Bank of New York Mellon", "label": "BNY", "country": "US", "region": "US", "bucket": 1, "sur": 1.0, "usd": 472, "date": "2025-12-31", "r": 21.73}, {"bank": "State Street", "label": "State Street", "country": "US", "region": "US", "bucket": 1, "sur": 1.0, "usd": 366, "date": "2025-12-31", "r": 19.13}], "geo": {"wide": {"all": {"s": 0.9334, "ox": 489.3, "oy": -67.1, "pts": [[271.1, 293.3], [-162.5, 529.9], [-52.9, 165.5], [168.8, 550.6], [-311.9, 345.4], [183.1, 171.8], [11.2, 601.7], [-248.8, 228.7], [220.2, 429.1], [-79.1, 422.6], [75.3, 202.8], [116.5, 440.5], [-200.4, 321.3], [150.3, 352.7], [-34.2, 508.5], [-14.7, 349.8], [56.9, 510.5], [-149.1, 245.7], [15.4, 432.8], [-249.1, 436.3], [-73.1, 285.5], [146.0, 263.7], [-170.9, 405.3], [11.1, 267.5], [67.9, 370.5], [-121.2, 346.5], [87.4, 302.9], [-63.9, 570.5], [39.0, 318.8]], "labels": [{"key": "all", "text": "", "x": 489.3, "y": 2.0}]}, "region": {"s": 0.6892, "ox": 466.3, "oy": 16.8, "pts": [[-104.2, 156.3], [-275.5, 353.8], [-271.1, 123.2], [-119.9, 318.8], [-102.4, 609.9], [-238.5, 712.4], [341.4, 190.8], [134.2, 349.6], [159.9, 111.2], [139.1, 633.5], [-243.7, 536.7], [-212.2, 238.1], [322.4, 309.9], [-127.7, 721.9], [90.9, 254.7], [52.8, 681.2], [260.6, 127.1], [52.6, 591.4], [232.7, 326.9], [-289.1, 623.0], [178.6, 261.0], [304.7, 610.7], [260.5, 247.2], [245.1, 665.3], [-207.6, 619.7], [209.7, 189.3], [143.0, 197.3], [-170.2, 667.8], [-179.1, 568.9]], "labels": [{"key": "China", "text": "China · $28.8tn", "x": 332.2, "y": 36.0}, {"key": "Europe", "text": "Europe · $23.2tn", "x": 615.0, "y": 44.7}, {"key": "US", "text": "US · $16.7tn", "x": 336.3, "y": 341.1}, {"key": "Japan", "text": "Japan · $6.6tn", "x": 526.8, "y": 384.7}, {"key": "Canada", "text": "Canada · $3.2tn", "x": 656.8, "y": 399.6}]}, "bucket": {"s": 0.6495, "ox": 463.0, "oy": 21.1, "pts": [[180.5, 158.1], [-114.6, 560.9], [-284.1, 723.6], [-259.9, 495.8], [-182.6, 200.6], [3.5, 307.8], [48.0, 95.7], [119.2, 290.3], [-79.7, 698.1], [367.2, 550.1], [48.6, 206.0], [100.7, 707.1], [157.6, 461.2], [295.7, 724.1], [-320.8, 600.9], [62.8, 570.0], [274.6, 577.7], [169.0, 768.3], [150.3, 551.7], [-231.8, 610.4], [335.8, 638.9], [199.8, 620.6], [-173.6, 671.2], [232.6, 504.9], [213.7, 699.7], [122.5, 626.2], [264.9, 652.8], [160.2, 670.9], [212.9, 560.7]], "labels": [{"key": 4, "text": "Bucket 4 · 2.5% · 1 bank", "x": 344.3, "y": 98.2}, {"key": 3, "text": "Bucket 3 · 2.0% · 5 banks", "x": 529.2, "y": 36.0}, {"key": 2, "text": "Bucket 2 · 1.5% · 7 banks", "x": 329.1, "y": 285.0}, {"key": 1, "text": "Bucket 1 · 1.0% · 16 banks", "x": 600.3, "y": 280.2}]}}, "tall": {"all": {"s": 1.0692, "ox": 300.1, "oy": 21.9, "pts": [[176.8, 213.8], [-117.6, 614.2], [-153.3, 115.3], [176.7, 519.3], [-202.9, 377.6], [85.1, 97.8], [12.4, 671.6], [-170.3, 257.2], [213.1, 383.0], [10.0, 559.8], [-20.8, 133.8], [46.2, 376.2], [-157.7, 488.6], [56.3, 276.7], [95.6, 608.4], [-97.9, 417.8], [58.4, 475.4], [-35.7, 284.7], [126.1, 333.8], [-63.8, 500.5], [-82.1, 213.7], [122.7, 418.5], [-105.8, 330.9], [53.4, 189.8], [-14.3, 435.5], [-36.5, 364.4], [-12.1, 215.8], [81.8, 538.4], [12.3, 326.5]], "labels": [{"key": "all", "text": "", "x": 300.1, "y": 48.8}]}, "region": {"s": 0.7647, "ox": 296.2, "oy": 23.6, "pts": [[90.5, 156.3], [-80.9, 353.8], [-76.4, 123.2], [74.8, 318.8], [280.9, 637.4], [144.8, 739.9], [-41.5, 621.1], [-248.6, 780.0], [-223.0, 541.6], [-28.0, 984.9], [139.6, 564.2], [-17.6, 238.1], [-60.4, 740.2], [255.6, 749.4], [-292.0, 685.1], [-114.3, 1032.7], [-122.2, 557.4], [-114.5, 942.8], [-150.1, 757.3], [94.2, 650.5], [-204.3, 691.4], [137.6, 962.2], [-122.4, 677.6], [77.9, 1016.8], [175.7, 647.3], [-173.2, 619.7], [-239.9, 627.7], [213.1, 695.3], [204.2, 596.4]], "labels": [{"key": "China", "text": "China · $28.8tn", "x": 296.2, "y": 46.0}, {"key": "Europe", "text": "Europe · $23.2tn", "x": 168.4, "y": 384.8}, {"key": "US", "text": "US · $16.7tn", "x": 445.1, "y": 405.6}, {"key": "Japan", "text": "Japan · $6.6tn", "x": 235.5, "y": 701.7}, {"key": "Canada", "text": "Canada · $3.2tn", "x": 379.8, "y": 718.2}]}, "bucket": {"s": 0.7335, "ox": 280.8, "oy": 140.4, "pts": [[180.5, 158.1], [-114.6, 560.9], [-284.1, 723.6], [-259.9, 495.8], [-182.6, 200.6], [3.5, 307.8], [48.0, 95.7], [119.2, 290.3], [-79.7, 698.1], [367.2, 550.1], [48.6, 206.0], [100.7, 707.1], [157.6, 461.2], [295.7, 724.1], [-320.8, 600.9], [62.8, 570.0], [274.6, 577.7], [169.0, 768.3], [150.3, 551.7], [-231.8, 610.4], [335.8, 638.9], [199.8, 620.6], [-173.6, 671.2], [232.6, 504.9], [213.7, 699.7], [122.5, 626.2], [264.9, 652.8], [160.2, 670.9], [212.9, 560.7]], "labels": [{"key": 4, "text": "Bucket 4 · 2.5% · 1 bank", "x": 146.8, "y": 228.8}, {"key": 3, "text": "Bucket 3 · 2.0% · 5 banks", "x": 355.6, "y": 158.5}, {"key": 2, "text": "Bucket 2 · 1.5% · 7 banks", "x": 129.6, "y": 439.8}, {"key": 1, "text": "Bucket 1 · 1.0% · 16 banks", "x": 435.9, "y": 434.4}]}}}, "sizes": {"wide": [960, 560], "tall": [600, 860]}, "fill": {"1": "#FFD9B3", "2": "#FFB066", "3": "#FF8A1F", "4": "#B85400"}, "text": {"1": "#0B0A08", "2": "#0B0A08", "3": "#0B0A08", "4": "#FFFFFF"}, "total": 78427};
+const svg=document.getElementById('svg'),gN=document.getElementById('nodes'),gL=document.getElementById('clabs'),tip=document.getElementById('tip'),chart=document.getElementById('chart');
+const NS='http://www.w3.org/2000/svg',el=(t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const tn=v=>'$'+(v/1000).toFixed(1)+'tn';
+const asOf=d=>({'2025-12-31':'31 Dec 2025','2025-10-31':'31 Oct 2025 (fiscal year-end)','2026-03-31':'31 Mar 2026 (fiscal year-end)'}[d]);
+let mode='all',orient=null,sel=null;
+document.getElementById('legend').innerHTML=[1,2,3,4].map(b=>`<span><i style="background:${D.fill[b]}"></i>Bucket ${b} · ${[1,1.5,2,2.5][b-1].toFixed(1)}%</span>`).join('');
+document.querySelector('#sr tbody').innerHTML=D.nodes.map(n=>`<tr><td>${n.bank}</td><td>${n.region}</td><td>${n.bucket}</td><td>${n.usd}</td></tr>`).join('');
+const G=D.nodes.map((n,i)=>{
+  const g=el('g',{class:'node',tabindex:0,role:'button','aria-label':`${n.bank}: ${tn(n.usd)}, bucket ${n.bucket}`});
+  g.appendChild(el('circle',{r:1,fill:D.fill[n.bucket]}));
+  const t1=el('text',{'font-weight':700,fill:D.text[n.bucket]}),t2=el('text',{fill:D.text[n.bucket]});
+  g.append(t1,t2);gN.appendChild(g);
+  g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});
+  g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
+  g.addEventListener('click',e=>{e.stopPropagation();sel===i?hide():show(i)});
+  g.addEventListener('focus',()=>show(i));g.addEventListener('blur',hide);
+  return {g,c:g.firstChild,t1,t2};
+});
+document.addEventListener('click',hide);
+function setOrient(o){
+  orient=o;const [W,H]=D.sizes[o];svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  D.nodes.forEach((n,i)=>G[i].c.setAttribute('r',n.r));
+  place(false);
+}
+function labelFit(r,t){
+  if(r>=34){const f=Math.min(15,r/3.4,2.9*r/t.length);if(f>=8)return [[t],f,true]}
+  const one=Math.min(15,r/2.4,2.9*r/t.length),w=t.split(' ');
+  const two=w.length===2?Math.min(15,r/2.8,2.9*r/Math.max(...w.map(x=>x.length))):0;
+  if(Math.max(one,two)<6)return [[],0,false];
+  return (one>=two||one>=9)?[[t],one,false]:[w,two,false];
+}
+function texts(){
+  const geo=D.geo[orient][mode],k=svg.getBoundingClientRect().width/D.sizes[orient][0]; // screen px per viewBox unit
+  D.nodes.forEach((n,i)=>{
+    const {t1,t2}=G[i],u=1/(geo.s*k),[lines,fs,val]=labelFit(n.r*geo.s*k,n.label); // fonts in raw units
+    t1.textContent=lines[0]||'';t2.textContent=val?tn(n.usd):(lines[1]||'');
+    t1.setAttribute('font-size',fs*u);t2.setAttribute('font-size',(val?fs*.86:fs)*u);
+    t2.setAttribute('font-weight',val?400:700);
+    t1.setAttribute('y',val?-fs*.62*u:lines.length===2?-fs*.58*u:0);t2.setAttribute('y',val?fs*.78*u:fs*.58*u);
+  });
+}
+function place(anim=true){
+  const geo=D.geo[orient][mode];
+  const set=()=>{gN.style.transform=`translate(${geo.ox}px,${geo.oy}px) scale(${geo.s})`;
+    G.forEach((o,i)=>{o.g.style.transform=`translate(${geo.pts[i][0]}px,${geo.pts[i][1]}px)`})};
+  if(!anim){gN.style.transition='none';G.forEach(o=>o.g.style.transition='none');set();gN.getBoundingClientRect();gN.style.transition='';G.forEach(o=>o.g.style.transition='')}
+  else set();
+  texts();
+  gL.innerHTML='';
+  const k=svg.getBoundingClientRect().width/D.sizes[orient][0];
+  geo.labels.forEach(l=>{if(!l.text)return;const t=el('text',{class:'clab',x:l.x,y:l.y,'font-size':13/k});t.textContent=l.text;gL.appendChild(t)});
+}
+function show(i){
+  sel=i;const n=D.nodes[i];G.forEach((o,k)=>o.g.classList.toggle('on',k===i));
+  tip.innerHTML=`<b>${n.bank}</b>${n.country}<div class="v">${tn(n.usd)}</div><div>Total assets, ${asOf(n.date)}</div><div class="s">Bucket ${n.bucket}: surcharge ${n.sur.toFixed(1)}% of risk-weighted assets</div><div class="d">Rank by size: ${D.nodes.slice().sort((a,b)=>b.usd-a.usd).indexOf(n)+1} of 29</div>`;
+  const cr=chart.getBoundingClientRect(),gr=G[i].c.getBoundingClientRect();
+  let x=gr.left-cr.left+gr.width/2,y=gr.top-cr.top;
+  tip.style.opacity=1;const tw=tip.offsetWidth,th=tip.offsetHeight;
+  x=Math.max(4,Math.min(cr.width-tw-4,x-tw/2));y=y-th-8<0?gr.bottom-cr.top+8:y-th-8;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hide(){sel=null;tip.style.opacity=0;G.forEach(o=>o.g.classList.remove('on'))}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();mode=b.dataset.mode;hide();
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));place(true);
+}));
+const pick=()=>{const o=chart.clientWidth<620?'tall':'wide';if(o!==orient)setOrient(o);else place(false)};
+if(matchMedia('(hover:none)').matches)document.getElementById('hint').textContent='Tap a bubble for details.';
+window.addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(pick,120)});
+pick();
+</script>
+{% endraw %}
