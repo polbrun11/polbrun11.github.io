@@ -1,5 +1,5 @@
 ---
-title: "The 29 Banks in the Photo"
+title: "The World's 29 Most Important Banks"
 date: 2026-12-06
 
 methods: ["Python", "pandas", "SEC XBRL data", "JavaScript"]
@@ -24,6 +24,6 @@ article_label: "Read the article"
 code: ""
 report: ""
 ---
-Once a year, regulators take a photo of the world's 29 most important banks, and it sets how much extra capital each must hold. This interactive chart shows who is in the photo: one bubble per bank, sized by total assets and coloured by surcharge. Switch between all 29, by region and by surcharge bucket.
+Each year, global regulators name the banks whose failure would shake the whole financial system. Today there are 29, and each must hold extra capital as a safety cushion, called a surcharge: the more important the bank, the higher the surcharge.
 
-Size is only one of five things the score counts, so the biggest bank, ICBC, doesn't pay the highest surcharge: JPMorgan does.
+This chart shows all 29, sized by what they own (total assets) and coloured by their surcharge. You can group them by region or by surcharge level. The biggest bank, China's ICBC, doesn't face the highest surcharge: JPMorgan does, because size is only one of five things regulators score.

@@ -1,5 +1,5 @@
 ---
-title: "What Can a GPU Owner Lock In?"
+title: "How Much of an AI Chip's Income Can Be Locked In?"
 date: 2026-12-04
 
 methods: ["Python", "pandas", "Bloomberg", "Polymarket data", "JavaScript"]
@@ -24,6 +24,6 @@ article_label: "Read the article"
 code: ""
 report: ""
 ---
-CME plans to list futures on the rental price of Nvidia's H100 chip, with monthly contracts running 36 months ahead. The chips are written off over about six years. This calculator shows how much of a chip's income those futures could lock in, and how much falls after they run out.
+AI chips like Nvidia's H100 are rented out by the hour, and the rental price swings a lot. CME, the world's biggest futures exchange, plans to launch futures that would let chip owners fix that price up to three years ahead. But a chip is expected to earn money for about six years.
 
-Pick a chip, a price path (the H100's real market since 2023, Amazon's price list, Polymarket traders' forecast, or your own) and a useful life. Built for my Substack article [*Can You Hedge an AI Chip?*](https://polbrun.substack.com/p/can-you-hedge-an-ai-chip).
+This calculator shows how much of a chip's income those futures could protect, and how much is left exposed. Pick a chip, a price path and how long the chip lasts. Built for my Substack article [*Can You Hedge an AI Chip?*](https://polbrun.substack.com/p/can-you-hedge-an-ai-chip).
