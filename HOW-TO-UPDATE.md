@@ -7,7 +7,7 @@ Everything you'd ever want to change lives in plain text files. You never need t
 | A research paper / article            | a file in the `_research` folder   |
 | A quant project                       | a file in the `_projects` folder   |
 | Anything on the About page            | `_data/about.yml`                  |
-| Email, LinkedIn, GitHub, Substack     | `_config.yml`                      |
+| Email, LinkedIn, Substack             | `_config.yml`                      |
 | My photo                              | replace `assets/img/headshot.jpg`  |
 
 ## Add a new research paper
@@ -29,7 +29,8 @@ Same idea, with `project-template.md` and the `_projects` folder. You can fill i
 - **what it does**: the short text at the bottom of the file
 - **methods**: e.g. `["Python", "pandas", "GARCH"]`
 - **results**: a few key numbers. Only ever put real results here.
-- **chart**: an image in `assets/img/projects/`
+- **image**: a 16:9 picture in `assets/img/projects/`, shown beside the text like the Research covers
+- **kind**: a small label under the date, e.g. "Calculator"
 - **code**: your GitHub link
 - **demo**: a page where people can try the project, e.g. `/projects/gpu-hedge/`, with **demo_label** as the button text
 - **article**: a link to a Substack article about it
@@ -39,10 +40,6 @@ Any part you leave empty (`""`) is simply hidden. The "In preparation" note disa
 ## Maths formulas
 
 Write formulas between double dollar signs: `$$ \mu = \frac{1}{n}\sum r_i $$`. They're displayed properly on the site.
-
-## Add your GitHub later
-
-Open `_config.yml` and paste your link between the quotes on the `github:` line, e.g. `github: "https://github.com/yourname"`. "In progress" on the Contact page becomes a real link.
 
 ## Rules of thumb
 

@@ -12,6 +12,8 @@ results:                             # the calculator's default case (H100, real
   - value: "$28,200"
     label: "of income per chip that no futures contract can lock in"
 
+kind: "Calculator"                  # small label under the date
+image: "/assets/img/projects/gpu-hedge-thumb.png"   # 16:9 picture shown beside the text
 chart: "/assets/img/projects/gpu-hedge-calculator.png"
 chart_caption: "Default case: an H100 rented at the Ornn index price (3 December 2026), following the chip's real price path since 2023."
 

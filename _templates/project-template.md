@@ -17,7 +17,9 @@ results:                             # key numbers — only real results!
   - value: "0.0%"
     label: "Another result"
 
-chart: ""            # chart image: put it in assets/img/projects/ and write "/assets/img/projects/file-name.png"
+kind: ""             # small label under the date, e.g. "Calculator" or "Interactive chart"
+image: ""            # 16:9 picture shown beside the text (like Research covers): put it in assets/img/projects/ and write "/assets/img/projects/file-name.png"
+chart: ""            # (kept for reference; shown beside the text only if there is no image) chart image: put it in assets/img/projects/ and write "/assets/img/projects/file-name.png"
 chart_caption: ""    # one line under the chart
 
 demo: ""             # an interactive page for the project, e.g. "/projects/short-name/"

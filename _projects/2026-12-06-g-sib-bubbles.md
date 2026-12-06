@@ -12,6 +12,8 @@ results:                             # from the 29 banks' filings, end-2025 (FSB
   - value: "1"
     label: "bank in the top surcharge bucket: JPMorgan, the fifth biggest"
 
+kind: "Interactive chart"                  # small label under the date
+image: "/assets/img/projects/gsib-bubbles-thumb.png"   # 16:9 picture shown beside the text
 chart: "/assets/img/projects/gsib-bubbles.png"
 chart_caption: "The 29 G-SIBs, sized by total assets and coloured by capital surcharge. FSB 2026 list, end-2025 data."
 

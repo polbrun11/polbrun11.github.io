@@ -18,45 +18,30 @@ description: "Quantitative projects by Pol Brun Martí, CFA: strategies, models,
   <p>The first projects are being built and will appear here soon. In the meantime, my writing is on the <a class="ul" href="{{ '/research/' | relative_url }}">Research</a> page.</p>
 </div>
 {% else %}
-<div>
+<ul class="entries">
   {% for p in items %}
-  <article class="project{% unless forloop.first %} line{% endunless %}">
-    <div data-reveal>
-      <p class="eyebrow" style="margin-bottom:14px"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%B %Y" }}</time></p>
-      <h2 class="entry-title">{% if p.demo and p.demo != "" %}<a href="{{ p.demo | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
+  {% if p.demo and p.demo != "" %}{% assign main_link = p.demo | relative_url %}{% else %}{% assign main_link = p.article %}{% endif %}
+  {% assign cover = p.image | default: p.chart %}
+  <li class="entry{% unless forloop.first %} line{% endunless %}">
+    <div class="entry-meta" data-reveal>
+      <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %B %Y" }}</time>
+      {% if p.kind and p.kind != "" %}<span class="venue">{{ p.kind }}</span>{% endif %}
+    </div>
+    <div class="entry-main{% if cover and cover != '' %} has-cover{% endif %}">
+    {% if cover and cover != "" %}<a class="entry-cover" data-reveal style="--d:2" href="{{ main_link | default: '#' }}" tabindex="-1" aria-hidden="true"><img src="{{ cover | relative_url }}" alt="" width="1376" height="774" loading="lazy" style="width:100%;height:auto"></a>{% endif %}
+    <div class="entry-text" data-reveal style="--d:1">
+      <h2 class="entry-title">{% if main_link and main_link != "" %}<a href="{{ main_link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
       <div class="entry-body">{{ p.content | markdownify }}</div>
-    </div>
-
-    {% if p.methods and p.methods.size > 0 %}
-    <div data-reveal>
-      <p class="label">Methods and tools</p>
-      <ul class="tags" style="margin-top:0">{% for m in p.methods %}<li class="tag">{{ m }}</li>{% endfor %}</ul>
-    </div>
-    {% endif %}
-
-    {% if p.results and p.results.size > 0 %}
-    <div data-reveal>
-      <p class="label">Key results</p>
-      <div class="results">
-        {% for r in p.results %}<div class="result"><div class="result-value">{{ r.value }}</div><div class="result-label">{{ r.label }}</div></div>{% endfor %}
+      {% if p.methods and p.methods.size > 0 %}<ul class="tags">{% for m in p.methods %}<li class="tag">{{ m }}</li>{% endfor %}</ul>{% endif %}
+      <div class="links">
+        {% if p.demo and p.demo != "" %}<a class="arrow ul" href="{{ p.demo | relative_url }}">{{ p.demo_label | default: "Try it" }} {% include arrow.html %}</a>{% endif %}
+        {% if p.article and p.article != "" %}<a class="arrow ul" href="{{ p.article }}" target="_blank" rel="noopener">{{ p.article_label | default: "Read the article" }} {% include arrow.html %}</a>{% endif %}
+        {% if p.code and p.code != "" %}<a class="arrow ul" href="{{ p.code }}" target="_blank" rel="noopener">View code {% include arrow.html %}</a>{% endif %}
+        {% if p.report and p.report != "" %}<a class="arrow ul" href="{{ p.report | relative_url }}" target="_blank" rel="noopener">Full write-up (PDF) {% include arrow.html %}</a>{% endif %}
       </div>
     </div>
-    {% endif %}
-
-    {% if p.chart and p.chart != "" %}
-    <figure data-reveal>
-      <img src="{{ p.chart | relative_url }}" alt="{{ p.chart_caption | default: p.title }}" loading="lazy">
-      {% if p.chart_caption and p.chart_caption != "" %}<figcaption>{{ p.chart_caption }}</figcaption>{% endif %}
-    </figure>
-    {% endif %}
-
-    <div class="links" data-reveal>
-      {% if p.demo and p.demo != "" %}<a class="arrow ul" href="{{ p.demo | relative_url }}">{{ p.demo_label | default: "Try it" }} {% include arrow.html %}</a>{% endif %}
-      {% if p.article and p.article != "" %}<a class="arrow ul" href="{{ p.article }}" target="_blank" rel="noopener">{{ p.article_label | default: "Read the article" }} {% include arrow.html %}</a>{% endif %}
-      {% if p.code and p.code != "" %}<a class="arrow ul" href="{{ p.code }}" target="_blank" rel="noopener">View code {% include arrow.html %}</a>{% endif %}
-      {% if p.report and p.report != "" %}<a class="arrow ul" href="{{ p.report | relative_url }}" target="_blank" rel="noopener">Full write-up (PDF) {% include arrow.html %}</a>{% endif %}
     </div>
-  </article>
+  </li>
   {% endfor %}
-</div>
+</ul>
 {% endif %}

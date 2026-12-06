@@ -30,7 +30,8 @@ Personal portfolio for Pol Brun Martí, CFA (MSc Finance, Bayes Business School,
 - About page must stay **synthesised**: short intro, then one-line rows (name, role, one-sentence summary, years) for Experience and Education, two Highlights, and one compact Tools / Languages / Interests strip. No long bullet lists. High school and volunteering were dropped (they are still in CV.pdf).
 
 ## How the site is organised
-- `_config.yml`: name, contact links (GitHub is empty until he creates an account; Contact then shows "In progress").
+- `_config.yml`: name, contact links. GitHub was removed from the Contact page (Pol's request, 6 Dec 2026); the `github:` setting only feeds an optional footer link, hidden while empty.
+- Projects page (6 Dec 2026, Pol's request): laid out like Research: date (+ `kind` label), title, summary, method tags and links, with a 16:9 `image:` vignette on the right (falls back to `chart:`). Key-results boxes and the full chart image are no longer shown, though the fields stay in the files.
 - `_data/about.yml`: all About-page content (from his CV).
 - `_research/*.md`, `_projects/*.md`: one file per item, made by copying `_templates/*-template.md`. Projects page shows "In preparation." while `_projects` is empty.
 - `HOW-TO-UPDATE.md`: beginner guide for him.
