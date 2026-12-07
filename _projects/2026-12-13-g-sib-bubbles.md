@@ -1,6 +1,6 @@
 ---
 title: "The World's 29 Most Important Banks"
-date: 2026-12-06
+date: 2026-12-13
 
 methods: ["Python", "pandas", "SEC XBRL data", "JavaScript"]
 
