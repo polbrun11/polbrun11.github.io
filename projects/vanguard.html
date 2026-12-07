@@ -1,0 +1,870 @@
+---
+# Built by Substack Channel/visuals/2026-12-07-vanguard/scripts/03_site_page.py
+# from that folder's index.html. Edit there and re-run, not here.
+layout: default
+title: "Vanguard Is the Largest Institutional Owner of 86% of the S&P 500"
+permalink: /projects/vanguard/
+nav_current: /projects/
+description: "Interactive network: the largest institutional shareholder of every S&P 500 company, from SEC 13F filings, 2013 to today. Vanguard alone tops six in seven, up from one in eight in 2013."
+---
+<header class="page-head">
+  <p class="eyebrow" data-reveal>Network · Interactive · Holdings at <span data-k="asofl">30 Jun 2026</span></p>
+  <h1 class="display"><span class="rise"><span>Vanguard</span></span><span class="rise"><span style="--d:1"><em>Is the Largest Institutional Owner of <span data-k="vpct">86%</span> of the S&amp;P 500</em></span></span></h1>
+  <p class="lede" data-reveal style="--d:3">Vanguard mostly runs index funds: it buys every company in an index rather than picking winners. That has made it the largest institutional shareholder of <span data-k="vpct">86%</span> of today's S&amp;P 500 companies, up from <span data-k="vpct2013">13%</span> at the end of <span data-k="y0">2013</span>, when BlackRock was usually on top. Vanguard, BlackRock and State Street are often called the Big Three, and together they own about <span data-k="stake">25%</span> of the typical company. But one of them now towers over the rest.</p>
+</header>
+
+<style>
+.viz { --or:#FF8A1F;--do:#B85400;--lo:#FFE3C7;--ink:#0B0A08;--g1:#0B0A08;--g2:#7A7A7A;--g3:#B3B3B3;--g4:#DDDDDD;
+ --font:"Neue Haas Grotesk Text Pro","Helvetica Neue","Inter Tight",Arial,sans-serif;--ease:cubic-bezier(.65,0,.35,1); line-height: 1.5; }
+.viz { position:relative;color:var(--ink);font-family:var(--font) }
+.viz button:focus-visible, .viz input:focus-visible, .viz select:focus-visible, .viz canvas:focus-visible, .viz svg:focus-visible, .viz rect:focus-visible { outline:2px solid var(--or);outline-offset:2px }
+.viz .latest { display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:14px 0 16px;border-top:2px solid var(--ink);border-bottom:1px solid var(--g4);margin:0 0 22px;font-size:15px;line-height:1.45 }
+.viz .latest .tag { font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--ink);padding:3px 8px;border-radius:3px;align-self:center }
+.viz .latest .now { font-size:20px;font-weight:500;letter-spacing:-.01em }
+.viz .latest .now b { color:var(--do);font-weight:600 }
+.viz .latest .asof { font-size:13px }
+.viz .years { margin:0 0 14px }
+.viz .yhead { display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:2px;font-size:14px }
+.viz .yhead label { font-weight:600 }
+.viz .yhead output { font-size:22px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:6.6em }
+.viz .pill { font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--g4);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s }
+.viz .pill[aria-pressed=true] { background:var(--ink);color:#fff;border-color:var(--ink) }
+.viz input[type=range] { -webkit-appearance:none;appearance:none;display:block;width:100%;margin:4px 0 0;height:28px;background:transparent;cursor:pointer }
+.viz input[type=range]::-webkit-slider-runnable-track { height:2px;background:var(--ink) }
+.viz input[type=range]::-moz-range-track { height:2px;background:var(--ink) }
+.viz input[type=range]::-webkit-slider-thumb { -webkit-appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:var(--or);border:2px solid var(--ink) }
+.viz input[type=range]::-moz-range-thumb { width:16px;height:16px;border-radius:50%;background:var(--or);border:2px solid var(--ink) }
+.viz .ticks { position:relative;height:18px;font-size:12px;font-variant-numeric:tabular-nums }
+.viz .ticks span { position:absolute;top:0;transform:translateX(-50%);white-space:nowrap }
+.viz .ticks span::before { content:"";position:absolute;left:50%;top:-7px;width:1px;height:5px;background:var(--ink) }
+.viz .ticks .k { color:var(--do);font-weight:600 }
+.viz .filters { display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:16px 0 12px;font-size:14px }
+.viz .filters label { font-weight:600;margin-right:6px }
+.viz .find { position:relative;display:flex;align-items:center }
+.viz .find input { font:inherit;font-size:14px;width:250px;max-width:62vw;padding:7px 30px 7px 10px;border:1px solid var(--g1);border-radius:6px;background:#fff;color:var(--ink) }
+.viz .find .clr { position:absolute;right:4px;font:inherit;font-size:16px;line-height:1;width:24px;height:24px;border:0;background:transparent;color:var(--ink);cursor:pointer }
+.viz select { font:inherit;font-size:14px;padding:7px 30px 7px 10px;border:1px solid var(--g1);border-radius:6px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat;max-width:100% }
+.viz .sugg { position:absolute;left:0;top:100%;z-index:6;margin:4px 0 0;padding:4px 0;list-style:none;background:#fff;border:1px solid var(--g4);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.12);min-width:100%;max-height:280px;overflow:auto;font-size:14px }
+.viz .sugg li { padding:6px 12px;cursor:pointer;white-space:nowrap }
+.viz .sugg li[aria-selected=true], .viz .sugg li:hover { background:var(--lo) }
+.viz .sugg li b { font-weight:600;margin-right:6px }
+.viz .net { display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 28px;align-items:start }
+.viz .frame { position:relative }
+.viz .callout { position:absolute;z-index:2;left:0;top:6px;max-width:220px;pointer-events:none;transition:opacity .6s var(--ease) }
+.viz .callout .big { display:block;font-size:64px;line-height:1;font-weight:500;letter-spacing:-.04em;color:var(--do);font-variant-numeric:tabular-nums }
+.viz .callout .txt { display:block;font-size:15px;line-height:1.4;margin-top:8px }
+.viz .stage { position:relative;width:100%;height:640px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#fff }
+.viz canvas { display:block }
+.viz #cv { position:absolute;inset:0;width:100%;height:100%;cursor:grab }
+.viz #cv.drag { cursor:grabbing }
+.viz #cv.on { cursor:pointer }
+.viz .zoom { position:absolute;left:0;bottom:8px;z-index:2;display:flex;flex-direction:column;border:1px solid var(--g4);border-radius:8px;overflow:hidden;background:rgba(255,255,255,.92) }
+.viz .zoom button { font:inherit;font-size:18px;line-height:1;width:36px;height:36px;border:0;background:transparent;color:var(--ink);cursor:pointer }
+.viz .zoom button+button { border-top:1px solid var(--g4) }
+.viz .zoom button:disabled { opacity:.3;cursor:default }
+.viz .zoom .rs { font-size:11px;font-weight:600 }
+.viz .zhint { position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);background:rgba(11,10,8,.82);color:#fff;font-size:14px;padding:10px 16px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap }
+.viz .zhint.on { opacity:1 }
+.viz .legend { position:absolute;right:0;bottom:8px;z-index:2;font-size:12px;line-height:1.7;text-align:right;pointer-events:none;background:rgba(255,255,255,.88);padding:6px 8px;border-radius:6px }
+.viz .legend i { display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 10px;vertical-align:-1px }
+.viz .tip { position:absolute;z-index:4;pointer-events:none;background:#fff;border:1px solid var(--g4);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:6px;padding:9px 12px;font-size:13px;line-height:1.45;min-width:190px;max-width:260px;opacity:0;transition:opacity .15s }
+.viz .tip b { display:block;font-size:14px;margin-bottom:2px }
+.viz .tip .o { color:var(--do);font-weight:600 }
+.viz .tip ol { margin:4px 0 0;padding:0 0 0 18px }
+.viz .card { border-top:2px solid var(--ink);padding-top:12px;font-size:14px;line-height:1.45;min-height:200px }
+.viz .card .ck { font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px }
+.viz .card h3 { font-size:24px;line-height:1.15;letter-spacing:-.02em;font-weight:500;margin:0 0 4px }
+.viz .card .meta { margin:0 0 14px }
+.viz .card .hl { margin:0 0 6px;font-weight:600 }
+.viz .own { list-style:none;margin:0 0 14px;padding:0 }
+.viz .own li { display:grid;grid-template-columns:16px 1fr auto;gap:2px 8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--g4) }
+.viz .own li:first-child { border-top:0 }
+.viz .own .n { font-variant-numeric:tabular-nums;font-weight:600 }
+.viz .own .st { font-variant-numeric:tabular-nums;text-align:right;font-weight:600 }
+.viz .own .bar { grid-column:2/-1;height:6px;background:var(--g4);border-radius:3px;overflow:hidden }
+.viz .own .bar span { display:block;height:100%;border-radius:3px;transition:width .6s var(--ease) }
+.viz .card .tot { padding:10px 0;border-top:1px solid var(--g4);border-bottom:1px solid var(--g4);margin:0 0 14px }
+.viz .card .tot b { color:var(--do);font-size:18px;font-variant-numeric:tabular-nums }
+.viz .strip { display:grid;grid-template-columns:repeat(14,1fr);gap:2px;margin:6px 0 2px }
+.viz .strip span { height:16px;border-radius:2px;cursor:pointer }
+.viz .strip span.cur { outline:2px solid var(--ink);outline-offset:1px }
+.viz .stripax { display:flex;justify-content:space-between;font-size:11px;font-variant-numeric:tabular-nums }
+.viz .hint { font-size:13px;margin:8px 0 0 }
+.viz .mg { list-style:none;margin:0;padding:0;max-width:820px }
+.viz .mg li { display:grid;grid-template-columns:170px 1fr 132px;gap:4px 14px;align-items:center;padding:7px 0;border-top:1px solid var(--g4);font-size:15px }
+.viz .mg li:first-child { border-top:0 }
+.viz .mg li.hd { font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:0 0 6px;align-items:end }
+.viz .mg .nm { font-weight:600 }
+.viz .mg .bar { display:flex;align-items:center;gap:8px;height:20px }
+.viz .mg .bar span { display:block;height:100%;border-radius:2px;transition:width .6s var(--ease);flex:none }
+.viz .mg .bar em { font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap }
+.viz .mg .tp { text-align:right;font-variant-numeric:tabular-nums }
+.viz .mg .tp b { font-weight:600 }
+.viz .mg .tp i { font-style:normal }
+.viz .mgnote { font-size:14px;line-height:1.5;margin:12px 0 0;max-width:70ch }
+@media (max-width:560px) {
+.viz .mg li { grid-template-columns:92px 1fr 46px;gap:2px 8px;font-size:13px }
+.viz .mg li.hd { font-size:10px }
+.viz .mg .tp i { display:none }
+.viz .mg .bar em { font-size:12px }
+}
+.viz .blk { margin:52px 0 0;padding-top:20px;border-top:1px solid var(--g4) }
+.viz .h { font-size:22px;line-height:1.2;letter-spacing:-.015em;font-weight:500;margin:0 0 4px }
+.viz .sub { font-size:14px;line-height:1.5;margin:0 0 14px;max-width:70ch }
+.viz .chart { position:relative }
+.viz #yc { display:block;width:100%;height:280px;overflow:visible }
+.viz #yc text { font-family:var(--font);fill:var(--ink) }
+.viz #yc .bar { cursor:pointer }
+.viz .lone { display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 28px;margin:0;padding:0;list-style:none }
+.viz .lone>li { border-top:1px solid var(--ink);padding-top:8px;font-size:14px }
+.viz .lone .who { display:flex;justify-content:space-between;gap:8px;font-weight:600;margin:0 0 6px }
+.viz .lone .co { display:flex;flex-wrap:wrap;gap:6px }
+.viz .lone .co button { font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--g4);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .3s,background .3s }
+.viz .lone .co button:hover, .viz .lone .co button[aria-pressed=true] { border-color:var(--ink);background:var(--lo) }
+.viz .lone .co button span { font-variant-numeric:tabular-nums;font-weight:600;margin-left:4px }
+.viz .foot { font-size:12px;line-height:1.55;margin:40px 0 0;max-width:880px }
+.viz .sr { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0 }
+@media (max-width:900px) {
+.viz .net { grid-template-columns:1fr }
+.viz .card { margin-top:18px;min-height:0 }
+}
+@media (max-width:760px) {
+.viz .stage { height:auto;aspect-ratio:1/1.15 }
+.viz .callout { position:static;max-width:none;margin:2px 0 4px }
+.viz .callout .big { font-size:44px;display:inline }
+.viz .callout .txt { display:inline;margin:0 0 0 6px;font-size:14px }
+.viz .legend { font-size:11px;padding:4px 6px;line-height:1.55 }
+.viz .legend .sz { display:none }
+.viz .latest .now { font-size:18px }
+.viz .h { font-size:20px }
+.viz #yc { height:240px }
+.viz .find input { width:210px }
+}
+.viz { margin-top: 56px; }
+.viz-links { border-top: 1px solid rgba(11, 10, 8, .22); padding-top: 28px; margin-top: 32px; }
+</style>
+
+<div class="viz" id="viz" data-reveal style="--d:4">
+{% raw %}
+<div class="latest">
+  <span class="tag">Latest filings</span>
+  <span class="now"><span data-k="asofl">30 Jun 2026</span>: <b><span data-k="vtop">427</span> of <span data-k="n">499</span> companies</b> have Vanguard as their largest institutional holder</span>
+  <span class="asof">From the SEC's 13F data for that quarter, the newest it has published. Updated every three months.</span>
+</div>
+
+<div class="years">
+  <div class="yhead">
+    <label for="yr">Shareholdings at</label><output id="yrout" for="yr">30 Jun 2026</output>
+    <button type="button" class="pill" id="play" aria-pressed="false">Play 2013–2026</button>
+  </div>
+  <input type="range" id="yr" min="0" max="13" step="1" value="13" aria-describedby="yrhelp">
+  <div class="ticks" id="ticks" aria-hidden="true"></div>
+  <p class="sr" id="yrhelp">Choose a year. Each year shows holdings on 31 December, and the latest shows 30 June 2026.</p>
+</div>
+
+<div class="filters">
+  <div class="find"><label for="q">Find a company</label><input type="text" id="q" placeholder="Apple, Tesla, KO…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><button type="button" class="clr" id="qclr" aria-label="Clear search" hidden>×</button><ul class="sugg" id="sugg" role="listbox" hidden></ul></div>
+  <div><label for="sec">Sector</label><select id="sec"><option value="">All sectors</option></select></div>
+</div>
+
+<div class="net">
+<div class="frame">
+<div class="callout" id="callout" aria-live="polite"><span class="big" id="cbig">00%</span><span class="txt" id="ctxt"></span></div>
+<div class="stage" id="stage">
+  <canvas id="cv" tabindex="0" role="img" aria-label="Network of today's S&amp;P 500 companies, each drawn as a dot linked to its largest institutional shareholder. Most dots cluster around Vanguard."></canvas>
+  <div class="zoom" id="zoom" role="group" aria-label="Zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" disabled>&minus;</button><button type="button" class="rs" id="zrs" aria-label="Reset zoom" hidden>1×</button></div>
+  <div class="zhint" id="zhint" aria-hidden="true">Pinch, or hold Ctrl (⌘ on a Mac) and scroll, to zoom</div>
+  <div class="legend" id="legend">Largest holder:<i style="background:#FF8A1F"></i>Vanguard<i style="background:#B85400"></i>BlackRock<i style="background:#FFE3C7;box-shadow:inset 0 0 0 1.5px #FF8A1F"></i>State Street<i style="background:#7A7A7A"></i>Another<br><span class="sz">One dot = one company, sized by stock market value</span></div>
+  <div class="tip" id="tip" role="status"></div>
+</div>
+</div>
+<aside class="card" id="card" aria-live="polite"></aside>
+</div>
+<p class="hint" id="hint">Hover or tap a dot to see the company's three largest institutional holders. Drag the slider or press play to go back to 2013; pinch or use + and − to zoom.</p>
+
+<section class="blk" aria-labelledby="h-yc">
+  <h2 class="h" id="h-yc">In 2013 Vanguard topped one in eight companies. Now it is six in seven</h2>
+  <p class="sub">Share of today's S&amp;P 500 companies whose largest institutional holder is Vanguard or BlackRock, at the end of each year (2026: at 30 June). Vanguard overtook BlackRock in 2015; State Street now tops just <span data-k="stop">1</span>. Tap a year to show it above.</p>
+  <div class="chart" id="ycWrap"><svg id="yc" role="img" aria-label="Line chart: share of S&amp;P 500 companies whose largest institutional shareholder is Vanguard, rising from 13% in 2013 to 86% in 2026, and BlackRock, falling from 24% to 3%"></svg><div class="tip" id="ytip"></div></div>
+</section>
+
+<section class="blk" aria-labelledby="h-mg">
+  <h2 class="h" id="h-mg">By money held, Vanguard and BlackRock now lead by far, and State Street is a clear third</h2>
+  <p class="sub">The S&amp;P 500 shares each manager reported holding at <span id="mgyr">30 Jun 2026</span>, and how many companies it is the largest holder of. Active managers such as Fidelity and Capital Group top more companies than State Street with far less money: they make big bets on a few companies, while index funds hold a little of everything.</p>
+  <ul class="mg" id="mg"></ul>
+  <p class="mgnote" id="mgnote"></p>
+</section>
+
+<section class="blk" aria-labelledby="h-lone">
+  <h2 class="h" id="h-lone">The exceptions: <span id="lonen">00</span> companies where Vanguard is not on top</h2>
+  <p class="sub" id="lonesub">These are the companies whose largest institutional holder is not Vanguard, grouped by who is on top, with that holder's stake. Tap one to find it in the network.</p>
+  <ul class="lone" id="lone"></ul>
+</section>
+
+<p class="foot"><span class="how"><b>How to read this:</b> each dot is one of today's S&amp;P 500 companies, joined to the investment manager that owns the most of its shares. "Largest institutional holder" means the largest in the 13F filings: the quarterly list of US-listed shares that every fund manager with more than $100 million in them must send the SEC. Founders, families and governments that own shares directly do not file them, so a company like Meta or Walmart may have a bigger owner the filings cannot see. Each manager's filings are added up across its companies: BlackRock filed under seven names until 2016, and Vanguard split into separate filers in 2026. Stakes are shares held divided by all the company's shares outstanding, from its own SEC filings; for about 30 companies with several share classes (Berkshire Hathaway, Visa, Comcast…) the SEC data has no single share count, so their stakes are not shown and their dot size is estimated. The same 500 companies are used for every year (today's index); a company appears from the first year its current shares are found in the filings. A 2017 study (Fichtner, Heemskerk &amp; Garcia-Bernardo) found that Vanguard, BlackRock and State Street, counted as one owner, were the largest holder of 88% of the S&amp;P 500; counted that way, they top <span data-k="blk">99%</span> today. Sectors are grouped from SEC industry codes.<br></span>
+Source: SEC Form 13F data sets (holdings at <span data-k="asofl">30 Jun 2026</span> and every 31 December since 2013); SEC EDGAR XBRL (shares outstanding); State Street SPDR S&amp;P 500 ETF holdings (index members, <span data-k="spy">4 Dec 2026</span>); Fichtner, Heemskerk &amp; Garcia-Bernardo, <i>Business and Politics</i> (2017) · Chart: Pol Brun, CFA</p>
+
+<div class="sr"><table id="sr"><caption>Largest institutional (13F) holder of S&amp;P 500 companies, by year</caption><thead><tr><th>Holdings at</th><th>Companies</th><th>Vanguard</th><th>BlackRock</th><th>State Street</th><th>Vanguard share</th></tr></thead><tbody></tbody></table></div>
+{% endraw %}
+</div>
+
+<div class="links viz-links" data-reveal>
+  <a class="arrow ul" href="{{ '/projects/' | relative_url }}">All projects {% include arrow.html %}</a>
+  <span>Not investment advice.</span>
+</div>
+
+<script src="{{ '/assets/data/projects/vanguard/d3-dispatch.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/data/projects/vanguard/d3-quadtree.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/data/projects/vanguard/d3-timer.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/data/projects/vanguard/d3-force.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/data/projects/vanguard/b3.js' | relative_url }}"></script>
+{% raw %}
+<script>
+(function () {
+  "use strict";
+  var D = window.B3, Y = D.years, CO = D.co, NC = CO.length, HN = D.holders;
+  var THUMB = /[?&]thumb/.test(location.search), STILL = /[?&]still/.test(location.search);
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (id) { return document.getElementById(id); };
+  if (THUMB) document.documentElement.classList.add("thumb");
+  if (STILL) document.documentElement.classList.add("still");
+  var COL = ["#FF8A1F", "#B85400", "#FFE3C7"], OTHER = "#7A7A7A", STROKE_S = "#FF8A1F";
+  var SPOKE = ["rgba(255,138,31,.30)", "rgba(184,84,0,.32)", "rgba(255,138,31,.30)", "rgba(122,122,122,.40)"];
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function pdate(p) { var a = p.split("-"); return +a[2] + " " + MON[+a[1] - 1] + " " + a[0]; }
+  function yrOf(i) { return Y[i].p.slice(0, 4); }
+  function fmtPct(v) { return v == null ? "n/a" : (v / 10).toFixed(1) + "%"; }
+  function fmtMV(b) { return b == null ? "n/a" : b >= 1000 ? "$" + (b / 1000).toFixed(b >= 10000 ? 0 : 1) + "tn" : "$" + Math.round(b) + "bn"; }
+  function colOf(h) { return h < 3 ? COL[h] : OTHER; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // ---------- state ----------
+  var yi = Y.length - 1, sector = "", sel = -1, hover = -1;
+  var m = /[?&]year=(\d{4})/.exec(location.search);
+  if (m) Y.forEach(function (y, i) { if (y.p.slice(0, 4) === m[1]) yi = i; });
+  if (THUMB || STILL) sel = -1;
+
+  // global size scale: biggest market value of any company in any year
+  var MAXMV = 1;
+  Y.forEach(function (y) { y.c.forEach(function (r) { if (r && r[9] > MAXMV) MAXMV = r[9]; }); });
+  var RMAX = 26;
+  function radius(i, y) {
+    var r = Y[y].c[i], mv = r && r[9];
+    if (mv == null) mv = CO[i][3] / 100 * 60000;      // no share count: today's index weight as a stand-in
+    return Math.max(1.7, RMAX * Math.sqrt(mv / MAXMV));
+  }
+
+  // ---------- nodes ----------
+  var nodes = CO.map(function (c, i) { return { i: i, x: 0, y: 0, vx: 0, vy: 0, r: 2, g: -1, tx: 0, ty: 0, a: 0, ta: 0 }; });
+  var hubs = [];                     // {h, x, y, R, n} in layout units
+  var sim = d3.forceSimulation(nodes).stop()
+    .force("x", d3.forceX(function (d) { return d.tx; }).strength(0.09))
+    .force("y", d3.forceY(function (d) { return d.ty; }).strength(0.09))
+    .force("c", d3.forceCollide(function (d) { return d.ta ? d.r + 0.9 : 0; }).iterations(2).strength(0.9))
+    .alphaDecay(0.028).velocityDecay(0.36);
+
+  function layout(y, first) {
+    var groups = {}, rows = Y[y].c;
+    nodes.forEach(function (n) {
+      var r = rows[n.i];
+      n.r = radius(n.i, y);
+      if (!r) { n.ta = 0; return; }
+      n.ta = 1; n.g = r[0];
+      (groups[r[0]] = groups[r[0]] || []).push(n);
+    });
+    var keys = Object.keys(groups).map(Number);
+    var list = keys.map(function (h) {
+      var a = 0; groups[h].forEach(function (n) { a += (n.r + 1) * (n.r + 1); });
+      return { h: h, n: groups[h].length, R: Math.max(8, Math.sqrt(a / 0.6)), nodes: groups[h] };
+    });
+    var V = list.filter(function (g) { return g.h === 0; })[0] || { h: 0, n: 0, R: 10, nodes: [] };
+    var big = list.filter(function (g) { return g.h === 1 || g.h === 2; }).sort(function (a, b) { return a.h - b.h; });
+    var rest = list.filter(function (g) { return g.h > 2; }).sort(function (a, b) { return b.n - a.n || a.h - b.h; });
+    V.x = 0; V.y = 0;
+    var gap = 34;
+    // BlackRock and State Street to the right of Vanguard, the others round the rest of the circle
+    var angB = [-0.42, 0.42];
+    big.forEach(function (g, k) {
+      var d = V.R + g.R + gap + 14, a = big.length === 1 ? -0.2 : angB[k];
+      g.x = Math.cos(a) * d; g.y = Math.sin(a) * d;
+    });
+    var a0 = 1.0, a1 = 2 * Math.PI - 1.0, nR = rest.length;
+    rest.forEach(function (g, k) {
+      var t = nR === 1 ? 0.5 : (k * 0.618034 + 0.1) % 1, a = a0 + (a1 - a0) * t;   // golden-ratio spread keeps the big groups apart
+      var d = V.R + g.R + gap + (k % 2 ? 26 : 0);
+      g.x = Math.cos(a) * d; g.y = Math.sin(a) * d;
+    });
+    hubs = [V].concat(big, rest).filter(function (g) { return g.n; });
+    hubs.forEach(function (g) {
+      g.nodes.forEach(function (n, k) {
+        n.tx = g.x; n.ty = g.y;
+        if (first || n.a === 0) {            // new dots start inside their cluster
+          var ang = k * 2.39996, rr = Math.sqrt((k + 0.5) / g.n) * g.R * 0.95;
+          n.x = g.x + Math.cos(ang) * rr; n.y = g.y + Math.sin(ang) * rr;
+        }
+      });
+    });
+    // d3 caches targets and radii when they are set, so hand them over again after each layout
+    sim.force("x").x(function (d) { return d.tx; });
+    sim.force("y").y(function (d) { return d.ty; });
+    sim.force("c").radius(function (d) { return d.ta ? d.r + 0.9 : 0; });
+    computeFit();
+  }
+
+  // ---------- canvas, fit and zoom ----------
+  var stage = $("stage"), cv = $("cv"), ctx = cv.getContext("2d"), tip = $("tip");
+  var W = 0, H = 0, dpr = 1;
+  var fit = { k: 1, x: 0, y: 0 }, fitT = { k: 1, x: 0, y: 0 };      // layout -> screen (animated)
+  var zk = 1, ox = 0, oy = 0, ZMAX = 8;                               // user zoom on top of the fit
+  function computeFit() {
+    if (!W) return;
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    hubs.forEach(function (g) {
+      var pad = g.h > 2 ? 44 : 10;
+      x0 = Math.min(x0, g.x - g.R - pad); x1 = Math.max(x1, g.x + g.R + pad);
+      y0 = Math.min(y0, g.y - g.R - 18); y1 = Math.max(y1, g.y + g.R + 18);
+    });
+    var narrow = W < 560, top = THUMB ? 20 : (narrow ? 10 : 20), left = THUMB ? W * 0.43 : (narrow ? 8 : (W > 700 ? 150 : 8));
+    var bottom = narrow ? 64 : 40;
+    var k = Math.min((W - left - 12) / (x1 - x0), (H - top - bottom) / (y1 - y0));
+    fitT = { k: k, x: left + (W - left - 12 - (x1 - x0) * k) / 2 - x0 * k, y: top + (H - top - bottom - (y1 - y0) * k) / 2 - y0 * k };
+    if (!fit.set || reduce) { fit = { k: fitT.k, x: fitT.x, y: fitT.y, set: true }; }
+  }
+  function resize() {
+    var b = stage.getBoundingClientRect();
+    W = b.width; H = b.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    fit.set = false; computeFit(); draw();
+  }
+  function S(x, y) { var k = fit.k * zk; return [x * k + fit.x * zk + ox - (zk - 1) * 0 , y * k + fit.y * zk + oy]; }
+  function toScreen(n) { var k = fit.k * zk; return [n.x * k + fit.x * zk + ox, n.y * k + fit.y * zk + oy]; }
+  function toLayout(px, py) { var k = fit.k * zk; return [(px - ox - fit.x * zk) / k, (py - oy - fit.y * zk) / k]; }
+
+  var zin = $("zin"), zout = $("zout"), zrs = $("zrs"), callout = $("callout");
+  function clampPan() {
+    var lim = Math.max(W, H) * (zk - 1);
+    ox = Math.max(-lim - W * 0.2, Math.min(W * 0.2, ox)); oy = Math.max(-lim - H * 0.2, Math.min(H * 0.2, oy));
+    if (zk <= 1.001) { ox = 0; oy = 0; }
+  }
+  function applyZoom() {
+    clampPan();
+    var zoomed = zk > 1.02;
+    zin.disabled = zk >= ZMAX - 0.01; zout.disabled = !zoomed; zrs.hidden = !zoomed;
+    zrs.textContent = (Math.round(zk * 10) / 10) + "×";
+    callout.style.opacity = zoomed && W >= 760 ? 0 : 1;
+    stage.style.touchAction = zoomed ? "none" : "pan-y";
+    wake();
+  }
+  function zoomAt(nk, mx, my) {
+    nk = Math.max(1, Math.min(ZMAX, nk));
+    var f = nk / zk;
+    ox = mx - (mx - ox) * f; oy = my - (my - oy) * f;
+    zk = nk; applyZoom();
+  }
+  var zAnim = 0;
+  function zoomTo(nk, mx, my, cb) {
+    if (zAnim) cancelAnimationFrame(zAnim);
+    if (mx == null) { mx = W / 2; my = H / 2; }
+    var from = zk, to = Math.max(1, Math.min(ZMAX, nk)), t0 = performance.now(), dur = reduce ? 0 : 420;
+    var ox0 = ox, oy0 = oy;
+    (function step(now) {
+      var p = dur ? Math.min(1, (now - t0) / dur) : 1, e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      if (cb) { cb(e); } else { zoomAt(from * Math.pow(to / from, e), mx, my); if (to === 1) { ox = ox0 * (1 - e); oy = oy0 * (1 - e); applyZoom(); } }
+      zAnim = p < 1 ? requestAnimationFrame(step) : 0;
+    })(t0);
+  }
+  zin.addEventListener("click", function () { zoomTo(zk * 1.8); });
+  zout.addEventListener("click", function () { zoomTo(zk / 1.8 < 1.1 ? 1 : zk / 1.8); });
+  zrs.addEventListener("click", function () { zoomTo(1); });
+  function focusNode(i) {                      // glide the view so a company sits in the middle, zoomed in a little
+    var n = nodes[i]; if (!n.ta) return;
+    var tk = Math.max(zk, Math.min(ZMAX, Math.max(2.2, 16 / (n.r * fit.k)))), sk = zk, sox = ox, soy = oy;
+    var k = fit.k * tk, tox = W / 2 - n.x * k - fit.x * tk, toy = H / 2 - n.y * k - fit.y * tk;
+    zoomTo(0, 0, 0, function (e) {
+      zk = sk * Math.pow(tk / sk, e); ox = sox + (tox - sox) * e; oy = soy + (toy - soy) * e; applyZoom();
+    });
+  }
+  var zhint = $("zhint"), zhintT = 0;
+  cv.addEventListener("wheel", function (ev) {
+    if (!(ev.ctrlKey || ev.metaKey)) {
+      zhint.classList.add("on"); clearTimeout(zhintT);
+      zhintT = setTimeout(function () { zhint.classList.remove("on"); }, 1400);
+      return;
+    }
+    ev.preventDefault(); zhint.classList.remove("on");
+    var p = local(ev), dy = ev.deltaY * (ev.deltaMode === 1 ? 33 : 1);
+    zoomAt(zk * Math.exp(-dy * 0.003), p[0], p[1]);
+  }, { passive: false });
+  cv.addEventListener("dblclick", function (ev) { var p = local(ev); zoomTo(ev.shiftKey ? zk / 2 : zk * 2, p[0], p[1]); });
+
+  // ---------- drawing ----------
+  function visibleOK(n) { return !sector || CO[n.i][2] === sector; }
+  function draw() {
+    if (!W) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var k = fit.k * zk, i, n, p;
+    var tx = fit.x * zk + ox, ty = fit.y * zk + oy;
+    // spokes: hub -> company
+    for (var gk = 0; gk < 4; gk++) {
+      ctx.beginPath();
+      for (i = 0; i < NC; i++) {
+        n = nodes[i];
+        if (n.a < 0.05 || n.g < 0) continue;
+        if ((n.g > 2 ? 3 : n.g) !== gk) continue;
+        var h = hubOf(n.g); if (!h) continue;
+        ctx.moveTo(h.x * k + tx, h.y * k + ty); ctx.lineTo(n.x * k + tx, n.y * k + ty);
+      }
+      ctx.strokeStyle = SPOKE[gk]; ctx.lineWidth = gk === 3 ? 0.8 : 0.6; ctx.globalAlpha = sector ? 0.35 : 1; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // dots
+    for (i = 0; i < NC; i++) {
+      n = nodes[i];
+      if (n.a < 0.02) continue;
+      var r = Math.max(1.1, n.r * k), x = n.x * k + tx, y = n.y * k + ty;
+      if (x < -r || y < -r || x > W + r || y > H + r) continue;
+      ctx.globalAlpha = n.a * (visibleOK(n) ? 1 : 0.13);
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832);
+      ctx.fillStyle = colOf(n.g); ctx.fill();
+      if (n.g === 2) { ctx.lineWidth = 1.2; ctx.strokeStyle = STROKE_S; ctx.stroke(); }
+      else if (r > 3) { ctx.lineWidth = 0.8; ctx.strokeStyle = "#fff"; ctx.stroke(); }
+    }
+    ctx.globalAlpha = 1;
+    // hub markers and labels
+    ctx.textBaseline = "middle";
+    hubs.forEach(function (g) {
+      var x = g.x * k + tx, y = g.y * k + ty, R = g.R * k;
+      if (g.h <= 2) {
+        var big = W < 560 ? 13 : 15, small = W < 560 ? 11 : 12, lab = HN[g.h], cnt = g.n + (g.n === 1 ? " company" : " companies");
+        if (g.h === 0) {                        // Vanguard: name over the middle of its cluster
+          label(lab, x, y - 7, "600", big + 3, "center"); label(cnt, x, y + 11, "400", small + 1, "center");
+        } else {
+          ctx.beginPath(); ctx.arc(x, y, 3, 0, 6.2832); ctx.fillStyle = "#0B0A08"; ctx.fill();
+          var ly = g.h === 1 ? y - R - 26 : y + R + 18;
+          label(lab, x, ly, "600", big, "center"); label(cnt, x, ly + (W < 560 ? 14 : 16), "400", small, "center");
+        }
+      } else {
+        ctx.beginPath(); ctx.arc(x, y, 2, 0, 6.2832); ctx.fillStyle = "#3C3C3C"; ctx.fill();
+        var only = g.n === 1 ? g.nodes[0] : null;
+        if ((g.n >= (W < 560 ? 4 : 2)) || zk > 1.6 || (only && only.r * k >= 6 && W >= 560)) {
+          var right = x >= (fit.x * zk + ox), name = HN[g.h] + (g.n > 1 ? " (" + g.n + ")" : " · " + CO[only.i][1]);
+          ctx.font = "400 11px " + FONT;
+          var tw = ctx.measureText(name).width;
+          if (!right && x - R - 5 - tw < 2) right = true;            // no room on the left: put it on the right
+          else if (right && x + R + 5 + tw > W - 2) right = false;
+          label(name, x + (right ? R + 5 : -R - 5), y, "400", 11, right ? "left" : "right");
+        }
+      }
+    });
+    // selection and hover rings
+    [sel, hover].forEach(function (s, j) {
+      if (s < 0 || !nodes[s].ta) return;
+      n = nodes[s]; p = toScreen(n);
+      ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(4, n.r * k) + 3.5, 0, 6.2832);
+      ctx.lineWidth = 2; ctx.strokeStyle = "#0B0A08"; ctx.stroke();
+      if (j === 0) label(CO[s][0], p[0], p[1] - Math.max(4, n.r * k) - 12, "600", 12, "center");
+    });
+  }
+  function label(t, x, y, w, size, align) {
+    ctx.font = w + " " + size + "px " + FONT;
+    ctx.textAlign = align;
+    ctx.lineWidth = 3.5; ctx.strokeStyle = "rgba(255,255,255,.92)"; ctx.lineJoin = "round";
+    ctx.strokeText(t, x, y); ctx.fillStyle = "#0B0A08"; ctx.fillText(t, x, y);
+  }
+  var FONT = getComputedStyle(document.body).fontFamily;
+  function hubOf(h) { for (var j = 0; j < hubs.length; j++) if (hubs[j].h === h) return hubs[j]; return null; }
+
+  // ---------- animation loop (only while something moves) ----------
+  var raf = 0, visible = true;
+  function frame() {
+    raf = 0;
+    var moving = false;
+    if (sim.alpha() > sim.alphaMin()) { sim.tick(); moving = true; }
+    nodes.forEach(function (n) {
+      var d = n.ta - n.a;
+      if (Math.abs(d) > 0.01) { n.a += d * 0.12; moving = true; } else n.a = n.ta;
+    });
+    ["k", "x", "y"].forEach(function (key) {
+      var d = fitT[key] - fit[key];
+      if (Math.abs(d) > (key === "k" ? 1e-4 : 0.05)) { fit[key] += d * 0.1; moving = true; } else fit[key] = fitT[key];
+    });
+    draw();
+    if (moving && visible) raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (!raf && visible) raf = requestAnimationFrame(frame); else if (!visible) draw(); }
+  function settleNow() { sim.alpha(1); for (var t = 0; t < 320; t++) sim.tick(); sim.alpha(0); nodes.forEach(function (n) { n.a = n.ta; }); fit = { k: fitT.k, x: fitT.x, y: fitT.y, set: true }; draw(); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) wake(); }, { rootMargin: "80px" }).observe(stage);
+  }
+
+  // ---------- hover, tap, drag, pinch ----------
+  function local(ev) { var b = cv.getBoundingClientRect(); return [ev.clientX - b.left, ev.clientY - b.top]; }
+  function pick(px, py) {
+    var best = -1, bd = 1e9, k = fit.k * zk;
+    for (var i = 0; i < NC; i++) {
+      var n = nodes[i]; if (!n.ta || n.a < 0.5) continue;
+      var p = toScreen(n), d = Math.hypot(p[0] - px, p[1] - py), r = Math.max(n.r * k, 1.5) + (k < 1 ? 4 : 3);
+      if (d < r && d - n.r * k < bd) { bd = d - n.r * k; best = i; }
+    }
+    return best;
+  }
+  function tipHTML(i) {
+    var r = Y[yi].c[i], c = CO[i];
+    if (!r) return "";
+    var s = "<b>" + esc(c[1]) + " (" + esc(c[0]) + ")</b>" + esc(c[2]) + (r[10] ? "" : " · " + fmtMV(r[9])) + "<ol>";
+    for (var j = 0; j < 3; j++) {
+      var h = r[j * 2]; if (h == null || h < 0) continue;
+      s += "<li" + (h < 3 ? ' class="o"' : "") + ">" + esc(HN[h]) + ": " + fmtPct(r[j * 2 + 1]) + "</li>";
+    }
+    return s + "</ol>These three together: <span class='o'>" + fmtPct(top3(r)) + "</span>";
+  }
+  // the company's three largest institutional holders together, whoever they are
+  function top3(r) {
+    var t = 0, n = 0;
+    for (var j = 0; j < 3; j++) { if (r[j * 2] == null || r[j * 2] < 0) continue; if (r[j * 2 + 1] == null) return null; t += r[j * 2 + 1]; n++; }
+    return n ? t : null;
+  }
+  function showTip(i, px, py) {
+    if (i < 0) { tip.style.opacity = 0; return; }
+    tip.innerHTML = tipHTML(i);
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = px + 16, y = py - th - 12;
+    if (x + tw > W) x = px - tw - 16;
+    if (x < 0) x = Math.max(0, Math.min(W - tw, px - tw / 2));
+    if (y < 0) y = py + 18;
+    tip.style.left = x + "px"; tip.style.top = y + "px"; tip.style.opacity = 1;
+  }
+  var down = null, touches = new Map(), pinch = null, dragNode = null;
+  cv.addEventListener("pointerdown", function (ev) {
+    var p = local(ev);
+    if (ev.pointerType !== "mouse") touches.set(ev.pointerId, p);
+    if (touches.size === 2) {
+      var q = Array.from(touches.values());
+      pinch = { d: Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) || 1, k: zk };
+      down = null; dragNode = null;
+      touches.forEach(function (v, id) { try { cv.setPointerCapture(id); } catch (e) {} });
+      return;
+    }
+    var i = pick(p[0], p[1]);
+    down = { x: p[0], y: p[1], ox: ox, oy: oy, moved: false, node: i, type: ev.pointerType };
+    if (i >= 0 || zk > 1.02 || ev.pointerType === "mouse") { try { cv.setPointerCapture(ev.pointerId); } catch (e) {} }
+  });
+  cv.addEventListener("pointermove", function (ev) {
+    var p = local(ev);
+    if (touches.has(ev.pointerId)) touches.set(ev.pointerId, p);
+    if (pinch && touches.size === 2) {
+      var q = Array.from(touches.values()), d = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]);
+      zoomAt(pinch.k * d / pinch.d, (q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2);
+      return;
+    }
+    if (down) {
+      var dx = p[0] - down.x, dy = p[1] - down.y;
+      if (!down.moved && Math.hypot(dx, dy) > 4) down.moved = true;
+      if (!down.moved) return;
+      if (down.node >= 0) {                     // drag a company: it pulls free, then springs back
+        var n = nodes[down.node], L = toLayout(p[0], p[1]);
+        if (!dragNode) { dragNode = n; sim.alphaTarget(0.25); wake(); cv.classList.add("drag"); }
+        n.fx = L[0]; n.fy = L[1];
+        if (!raf) wake();
+        showTip(-1);
+      } else if (zk > 1.02) {                   // pan when zoomed in
+        ox = down.ox + dx; oy = down.oy + dy; applyZoom(); cv.classList.add("drag");
+      }
+      return;
+    }
+    if (ev.pointerType === "mouse") {
+      var i = pick(p[0], p[1]);
+      if (i !== hover) { hover = i; wake(); }
+      cv.classList.toggle("on", i >= 0);
+      showTip(i, p[0], p[1]);
+    }
+  });
+  function end(ev) {
+    touches.delete(ev.pointerId);
+    if (pinch) { if (touches.size < 2) pinch = null; return; }
+    cv.classList.remove("drag");
+    if (dragNode) { dragNode.fx = null; dragNode.fy = null; dragNode = null; sim.alphaTarget(0); sim.alpha(Math.max(sim.alpha(), 0.3)); wake(); down = null; return; }
+    if (down && !down.moved && ev.type === "pointerup") {
+      var p = local(ev), i = pick(p[0], p[1]);
+      select(i, { from: "net" });
+      if (down.type !== "mouse") { hover = -1; showTip(i, p[0], p[1]); }
+    }
+    down = null;
+  }
+  cv.addEventListener("pointerup", end);
+  cv.addEventListener("pointercancel", end);
+  cv.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse" && !down) { hover = -1; showTip(-1); wake(); } });
+  cv.addEventListener("keydown", function (ev) {           // keyboard: arrows step through companies by size
+    if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+    ev.preventDefault();
+    var order = nodes.filter(function (n) { return n.ta && visibleOK(n); }).map(function (n) { return n.i; });
+    var k = order.indexOf(sel); k = k < 0 ? 0 : (k + (ev.key === "ArrowRight" ? 1 : order.length - 1)) % order.length;
+    select(order[k], { from: "key" });
+  });
+
+  // ---------- selection: card, ring, list ----------
+  var card = $("card");
+  function select(i, o) {
+    sel = i; renderCard(); markLoners(); wake();
+    if (i >= 0 && o && o.focus) focusNode(i);
+    if (i >= 0 && o && o.from !== "net" && o.from !== "init") { var p = toScreen(nodes[i]); hover = -1; }
+  }
+  // the company with the largest stock market value in that year (default for the company panel)
+  function biggest(y) {
+    var best = 0, mv = -1;
+    Y[y].c.forEach(function (r, i) { if (r && r[9] != null && !r[10] && r[9] > mv) { mv = r[9]; best = i; } });
+    return best;
+  }
+  function renderCard() {
+    var i = sel >= 0 ? sel : biggest(yi), r = Y[yi].c[i], c = CO[i];
+    var s = '<p class="ck">' + (sel >= 0 ? "Company" : "Largest company") + " · " + yrLabel(yi) + "</p>";
+    s += "<h3>" + esc(c[1]) + "</h3>";
+    if (!r) {
+      card.innerHTML = s + '<p class="meta">' + esc(c[0]) + " · " + esc(c[2]) + "</p><p>Its current shares are not in the filings for this year (it listed, merged or changed its shares later).</p>" + stripHTML(i);
+      return;
+    }
+    s += '<p class="meta">' + esc(c[0]) + " · " + esc(c[2]) + (r[10] ? "" : " · " + fmtMV(r[9]) + " stock market value") + "</p>";
+    s += '<p class="hl">Largest institutional holders</p><ol class="own">';
+    var mx = 1; for (var j = 0; j < 3; j++) if (r[j * 2 + 1] > mx) mx = r[j * 2 + 1];
+    for (j = 0; j < 3; j++) {
+      var h = r[j * 2]; if (h == null || h < 0) continue;
+      var v = r[j * 2 + 1], w = v == null ? 0 : Math.max(2, v / Math.max(mx, 150) * 100);
+      s += '<li><span class="n">' + (j + 1) + "</span><span>" + esc(HN[h]) + '</span><span class="st">' + fmtPct(v) + '</span><span class="bar"><span style="width:' + w + "%;background:" + (h < 3 ? (h === 2 ? "#FF8A1F" : COL[h]) : OTHER) + '"></span></span></li>';
+    }
+    s += "</ol>";
+    if (r[1] == null) s += "<p>Stakes not available: the SEC data has no single share count for this company (it has several share classes), so only the order of the holders is shown.</p>";
+    s += '<p class="tot">The three largest together: <b>' + fmtPct(top3(r)) + "</b> of the company</p>";
+    card.innerHTML = s + stripHTML(i);
+    card.querySelectorAll(".strip span").forEach(function (el) {
+      el.addEventListener("click", function () { setYear(+el.dataset.y); });
+    });
+  }
+  function stripHTML(i) {
+    var s = '<p class="hl" style="margin-top:4px">Largest holder each year</p><div class="strip" role="img" aria-label="Largest institutional holder each year from 2013">';
+    Y.forEach(function (y, k) {
+      var r = y.c[i], h = r ? r[0] : -1;
+      var bg = h < 0 ? "#fff;box-shadow:inset 0 0 0 1px #DDDDDD" : h === 2 ? "#FFE3C7;box-shadow:inset 0 0 0 1.5px #FF8A1F" : colOf(h);
+      s += '<span data-y="' + k + '" class="' + (k === yi ? "cur" : "") + '" style="background:' + bg + '" title="' + yrLabel(k) + ": " + (h < 0 ? "not listed" : esc(HN[h])) + '"></span>';
+    });
+    return s + '</div><div class="stripax"><span>' + yrOf(0) + "</span><span>" + yrOf(Y.length - 1) + "</span></div>";
+  }
+  function yrLabel(k) { return k === Y.length - 1 ? pdate(Y[k].p) : "end of " + yrOf(k); }
+
+  // ---------- search ----------
+  var q = $("q"), sugg = $("sugg"), qclr = $("qclr"), sIdx = -1, sList = [];
+  function norm(s) { return s.toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  var keys = CO.map(function (c) { return [norm(c[0]), norm(c[1])]; });
+  function suggest() {
+    var t = norm(q.value); qclr.hidden = !q.value;
+    if (!t) { sugg.hidden = true; q.setAttribute("aria-expanded", "false"); return; }
+    var a = [], b = [];
+    keys.forEach(function (k, i) {
+      if (k[0] === t || k[1].indexOf(t) === 0) a.push(i); else if (k[1].indexOf(t) > 0 || k[0].indexOf(t) === 0) b.push(i);
+    });
+    sList = a.concat(b).slice(0, 8); sIdx = sList.length ? 0 : -1;
+    sugg.innerHTML = sList.length ? sList.map(function (i, k) {
+      return '<li role="option" id="sg' + k + '" aria-selected="' + (k === sIdx) + '" data-i="' + i + '"><b>' + esc(CO[i][0]) + "</b>" + esc(CO[i][1]) + "</li>";
+    }).join("") : '<li role="option" aria-disabled="true">No S&amp;P 500 company by that name</li>';
+    sugg.hidden = false; q.setAttribute("aria-expanded", "true");
+  }
+  function choose(i) {
+    sugg.hidden = true; q.setAttribute("aria-expanded", "false");
+    q.value = CO[i][1]; qclr.hidden = false;
+    if (sector && CO[i][2] !== sector) { sector = ""; $("sec").value = ""; updateCallout(); }
+    select(i, { focus: true, from: "search" });
+  }
+  q.addEventListener("input", suggest);
+  q.addEventListener("keydown", function (ev) {
+    if (sugg.hidden) return;
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      ev.preventDefault(); if (!sList.length) return;
+      sIdx = (sIdx + (ev.key === "ArrowDown" ? 1 : sList.length - 1)) % sList.length;
+      sugg.querySelectorAll("li").forEach(function (li, k) { li.setAttribute("aria-selected", k === sIdx); });
+      q.setAttribute("aria-activedescendant", "sg" + sIdx);
+    } else if (ev.key === "Enter") { ev.preventDefault(); if (sIdx >= 0) choose(sList[sIdx]); }
+    else if (ev.key === "Escape") { sugg.hidden = true; }
+  });
+  sugg.addEventListener("pointerdown", function (ev) {
+    var li = ev.target.closest("li[data-i]"); if (li) { ev.preventDefault(); choose(+li.dataset.i); }
+  });
+  q.addEventListener("blur", function () { setTimeout(function () { sugg.hidden = true; }, 120); });
+  qclr.addEventListener("click", function () { q.value = ""; qclr.hidden = true; sugg.hidden = true; select(-1); zoomTo(1); q.focus(); });
+
+  // ---------- sector filter ----------
+  var secSel = $("sec"), SECS = [];
+  CO.forEach(function (c) { if (SECS.indexOf(c[2]) < 0) SECS.push(c[2]); });
+  SECS.sort().forEach(function (s) { var o = document.createElement("option"); o.value = s; o.textContent = s; secSel.appendChild(o); });
+  secSel.addEventListener("change", function () { sector = secSel.value; updateCallout(); renderLoners(); wake(); });
+
+  // ---------- callout, loners, numbers ----------
+  function counts(y, sec) {
+    var n = 0, t = 0, by = [0, 0, 0];
+    Y[y].c.forEach(function (r, i) { if (!r || (sec && CO[i][2] !== sec)) return; n++; if (r[0] < 3) { t++; by[r[0]]++; } });
+    return { n: n, t: t, by: by };
+  }
+  function updateCallout() {
+    var c = counts(yi, sector);
+    $("cbig").textContent = c.n ? Math.round(c.by[0] / c.n * 100) + "%" : "–";
+    if (THUMB) { $("ctxt").textContent = "of S&P 500 companies have Vanguard as their largest institutional owner"; return; }
+    $("ctxt").textContent = (sector ? "of the " + c.n + " " + sector.toLowerCase() + " companies" : "of the " + c.n + " companies") +
+      " had Vanguard as their largest institutional holder (" + yrLabel(yi) + ")";
+  }
+  var lone = $("lone");
+  function renderLoners() {
+    var groups = {}, rows = Y[yi].c, nL = 0;
+    rows.forEach(function (r, i) {
+      if (!r || r[0] === 0 || (sector && CO[i][2] !== sector)) return;
+      (groups[r[0]] = groups[r[0]] || []).push(i); nL++;
+    });
+    $("lonen").textContent = nL;
+    var keys = Object.keys(groups).sort(function (a, b) { return groups[b].length - groups[a].length || HN[a].localeCompare(HN[b]); });
+    lone.innerHTML = keys.map(function (h) {
+      var l = groups[h].sort(function (a, b) { return (rows[b][9] || 0) - (rows[a][9] || 0); });
+      return '<li><p class="who"><span>' + esc(HN[h]) + "</span><span>" + l.length + '</span></p><div class="co">' + l.map(function (i) {
+        return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === sel) + '" title="' + esc(CO[i][1]) + '">' + esc(CO[i][0]) + "<span>" + fmtPct(rows[i][1]) + "</span></button>";
+      }).join("") + "</div></li>";
+    }).join("") || "<li>None this year.</li>";
+  }
+  function markLoners() { lone.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.i === sel); }); }
+  lone.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-i]"); if (!b) return;
+    var i = +b.dataset.i;
+    q.value = CO[i][1]; qclr.hidden = false;
+    select(i, { focus: true, from: "list" });
+    stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  });
+
+  // ---------- year chart (SVG) ----------
+  var NS = "http://www.w3.org/2000/svg", yc = $("yc"), ytip = $("ytip"), ycBars = [];
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function pc(a, n) { return Math.round(a / n * 100) + "%"; }
+  function drawYC() {
+    var b = yc.getBoundingClientRect(), w = b.width, h = b.height, sm = w < 560, n = Y.length;
+    yc.setAttribute("viewBox", "0 0 " + w + " " + h); yc.innerHTML = "";
+    var L = 34, R = sm ? 64 : 92, T = 14, B = 26, bw = (w - L - R) / n, ih = h - T - B;
+    var yv = function (v) { return T + ih * (1 - v); }, xc = function (k) { return L + k * bw + bw / 2; };
+    var halo = { stroke: "#fff", "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round" };
+    function txt(x, y, str, a, p) { var t = el("text", Object.assign({ x: x, y: y }, halo, a || {}), p || yc); t.textContent = str; return t; }
+    [0, .25, .5, .75, 1].forEach(function (v) {
+      el("line", { x1: L, x2: w - R, y1: yv(v), y2: yv(v), stroke: v ? "#DDDDDD" : "#0B0A08", "stroke-width": 1 }, yc);
+      var t = el("text", { x: L - 6, y: yv(v) + 4, "text-anchor": "end", "font-size": 11 }, yc); t.textContent = v * 100 + "%";
+    });
+    // one clickable column per year
+    ycBars = [];
+    Y.forEach(function (y, k) {
+      var g = el("g", { class: "bar", tabindex: 0, role: "button", "aria-label": yrLabel(k) + ": Vanguard " + pc(y.v, y.n) + ", BlackRock " + pc(y.b, y.n) }, yc);
+      el("rect", { x: L + k * bw, y: T, width: bw, height: ih, fill: k === yi ? "#FFE3C7" : "transparent", opacity: k === yi ? 0.45 : 1 }, g);
+      var ty = el("text", { x: xc(k), y: h - 8, "text-anchor": "middle", "font-size": sm ? 10 : 12, "font-weight": k === yi ? 700 : 400 }, g);
+      ty.textContent = k === n - 1 ? (sm ? "’26" : "Jun 2026") : (sm ? "’" + yrOf(k).slice(2) : yrOf(k));
+      var top = yv(Math.max(y.v, y.b) / y.n);
+      g.addEventListener("click", function () { setYear(k); });
+      g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setYear(k); } });
+      g.addEventListener("pointerenter", function (ev) { if (ev.pointerType === "mouse") yTip(k, xc(k), top); });
+      g.addEventListener("pointerleave", function () { ytip.style.opacity = 0; });
+      ycBars.push({ x: xc(k), top: top });
+    });
+    // the year Vanguard overtook BlackRock
+    var kx = -1;
+    Y.forEach(function (y, k) { if (kx < 0 && k > 0 && y.v > y.b && Y[k - 1].v <= Y[k - 1].b) kx = k; });
+    if (kx > 0) {
+      var p0 = Y[kx - 1], p1 = Y[kx], d0 = p0.v / p0.n - p0.b / p0.n, d1 = p1.v / p1.n - p1.b / p1.n, f = d0 / (d0 - d1);
+      var cx = xc(kx - 1) + f * bw, cy = yv(p0.v / p0.n + f * (p1.v / p1.n - p0.v / p0.n)), ay = yv(0.74);
+      el("path", { d: "M" + cx + " " + (cy - 6) + "V" + (ay + 8), stroke: "#0B0A08", "stroke-width": 1, "pointer-events": "none" }, yc);
+      var lines = sm ? [yrOf(kx) + ": Vanguard", "overtakes BlackRock"] : [yrOf(kx) + ": Vanguard overtakes BlackRock"];
+      lines.forEach(function (t, q) { txt(cx - 2, ay - (lines.length - 1 - q) * 13, t, { "font-size": sm ? 11 : 12, "pointer-events": "none" }); });
+    }
+    // the two lines, dots, end labels and the selected year's values
+    [["b", COL[1], 2, "BlackRock", "#0B0A08"], ["v", COL[0], 3.5, "Vanguard", "#B85400"]].forEach(function (s) {
+      var pts = Y.map(function (y, k) { return [xc(k), yv(y[s[0]] / y.n)]; });
+      el("path", { d: "M" + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L"), fill: "none", stroke: s[1], "stroke-width": s[2], "stroke-linejoin": "round", "pointer-events": "none" }, yc);
+      pts.forEach(function (p, k) { el("circle", { cx: p[0], cy: p[1], r: k === yi ? 5 : 3, fill: s[1], stroke: "#fff", "stroke-width": 1.5, "pointer-events": "none" }, yc); });
+      var e = pts[n - 1];
+      var o = s[0] === "b" ? [sm ? -14 : -16, -2] : [-1, sm ? 12 : 14];   // BlackRock sits near the axis: label it above its line
+      txt(e[0] + 10, e[1] + o[0], s[3], { "font-size": sm ? 11 : 13, "font-weight": 700, fill: s[4], "pointer-events": "none" });
+      txt(e[0] + 10, e[1] + o[1], pc(Y[n - 1][s[0]], Y[n - 1].n), { "font-size": sm ? 11 : 13, fill: s[4], "pointer-events": "none" });
+      if (yi < n - 1) {
+        var y = Y[yi], up = s[0] === "v" ? y.v >= y.b : y.b > y.v, p = pts[yi];
+        txt(p[0], p[1] + (up ? -10 : 18), pc(y[s[0]], y.n), { "text-anchor": "middle", "font-size": sm ? 11 : 12, "font-weight": 700, fill: s[4], "pointer-events": "none" });
+      }
+    });
+  }
+  function yTip(k, x, y) {
+    var d = Y[k];
+    ytip.innerHTML = "<b>" + yrLabel(k).replace(/^end/, "End") + "</b>Largest institutional holder of " + d.n + " companies:<br>" +
+      "<span class='o'>Vanguard " + d.v + " (" + pc(d.v, d.n) + ")</span><br>BlackRock " + d.b + " (" + pc(d.b, d.n) + ") · State Street " + d.s +
+      "<br>Someone else: " + (d.n - d.top);
+    var tw = ytip.offsetWidth, ww = $("ycWrap").clientWidth;
+    ytip.style.left = Math.max(0, Math.min(ww - tw, x - tw / 2)) + "px"; ytip.style.top = Math.max(0, y - ytip.offsetHeight - 12) + "px"; ytip.style.opacity = 1;
+  }
+
+  // ---------- biggest managers by money held ----------
+  function fmtUSD(bn) { return bn >= 1000 ? "$" + (bn / 1000).toFixed(1) + "tn" : "$" + bn + "bn"; }
+  function renderMG() {
+    var m = Y[yi].m || [], max = m.length ? m[0][1] : 1, cols = { "Vanguard": COL[0], "BlackRock": COL[1], "State Street": COL[2] };
+    $("mgyr").textContent = pdate(Y[yi].p);
+    $("mg").innerHTML = '<li class="hd"><span>Manager</span><span>S&amp;P 500 shares held (share of all held by fund managers)</span><span class="tp">Top holder of</span></li>' +
+      m.map(function (r) {
+        var c = cols[r[0]] || OTHER, ss = r[0] === "State Street" ? ";box-shadow:inset 0 0 0 1.5px " + STROKE_S : "";
+        return '<li><span class="nm">' + esc(r[0]) + '</span><span class="bar"><span style="width:calc((100% - 112px) * ' + (r[1] / max).toFixed(4) + ");background:" + c + ss + '"></span><em>' +
+          fmtUSD(r[1]) + " · " + (r[2] / 10).toFixed(1) + "%</em></span><span class=\"tp\"><b>" + r[3] + "</b><i> " + (r[3] === 1 ? "company" : "companies") + "</i></span></li>";
+      }).join("");
+    var f = null, g = null;
+    m.forEach(function (r) { if (/^Fidelity/.test(r[0])) f = r; if (/^Geode/.test(r[0])) g = r; });
+    $("mgnote").textContent = f && g ? "Geode Capital runs Fidelity's index funds but files with the SEC on its own, so it is counted on its own here. Together with Fidelity it held " + fmtUSD(f[1] + g[1]) + "." : "";
+  }
+
+  // ---------- year slider, ticks, play ----------
+  var yr = $("yr"), yrout = $("yrout"), play = $("play"), ticksEl = $("ticks");
+  yr.max = Y.length - 1;
+  function ticks() {
+    var w = ticksEl.getBoundingClientRect().width || 600, step = w < 420 ? 4 : w < 700 ? 2 : 1, th = 20, s = "";
+    Y.forEach(function (y, k) {
+      var last = k === Y.length - 1;
+      if (!(k % step === 0 || last) || (!last && Y.length - 1 - k < step && step > 1)) return;
+      var x = th / 2 + (w - th) * k / (Y.length - 1);
+      s += '<span style="left:' + x + 'px"' + (k === yi ? ' class="k"' : "") + ">" + (last ? (w < 420 ? "Jun ’26" : "Jun 2026") : yrOf(k)) + "</span>";
+    });
+    ticksEl.innerHTML = s;
+  }
+  function setYear(k, fromSlider) {
+    k = Math.max(0, Math.min(Y.length - 1, k));
+    var changed = k !== yi; yi = k;
+    yr.value = k; yrout.textContent = pdate(Y[k].p);
+    yr.setAttribute("aria-valuetext", pdate(Y[k].p));
+    layout(yi, false);
+    if (reduce || STILL || THUMB) settleNow(); else { sim.alpha(changed ? 0.7 : 0.3).restart(); sim.stop(); wake(); }
+    updateCallout(); renderCard(); renderLoners(); ticks(); drawYC(); renderMG();
+  }
+  yr.addEventListener("input", function () { stopPlay(); setYear(+yr.value, true); });
+  var playT = 0;
+  function stopPlay() { if (playT) { clearInterval(playT); playT = 0; } play.setAttribute("aria-pressed", "false"); play.textContent = "Play 2013–2026"; }
+  play.addEventListener("click", function () {
+    if (playT) { stopPlay(); return; }
+    play.setAttribute("aria-pressed", "true"); play.textContent = "Pause";
+    var k = yi >= Y.length - 1 ? 0 : yi + 1; setYear(k);
+    playT = setInterval(function () {
+      if (yi >= Y.length - 1) { stopPlay(); return; }
+      setYear(yi + 1);
+    }, reduce ? 1400 : 1600);
+  });
+
+  // ---------- screen-reader table ----------
+  var tb = document.querySelector("#sr tbody");
+  Y.forEach(function (y, k) {
+    var tr = document.createElement("tr");
+    [pdate(y.p), y.n, y.v, y.b, y.s, Math.round(y.v / y.n * 100) + "%"].forEach(function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+    tb.appendChild(tr);
+  });
+
+  // ---------- start ----------
+  layout(yi, true);
+  resize();
+  settleNow();                      // open on the finished picture (no waiting for the layout)
+  setYear(yi);
+  var rT = 0;
+  window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(function () { resize(); ticks(); drawYC(); }, 120); });
+  if (THUMB || STILL) { select(-1); }
+})();
+</script>
+{% endraw %}
