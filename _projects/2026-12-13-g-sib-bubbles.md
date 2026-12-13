@@ -19,7 +19,7 @@ chart_caption: "The 29 G-SIBs, sized by total assets and coloured by capital sur
 
 demo: "/projects/g-sibs/"
 demo_label: "Explore the chart"
-article: ""
+article: "https://polbrun.substack.com/p/why-the-worlds-biggest-banks-shrink"
 article_label: "Read the article"
 code: ""
 report: ""
